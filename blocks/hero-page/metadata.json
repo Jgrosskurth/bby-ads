@@ -1,0 +1,45 @@
+{
+  "variantName": "hero-page",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + image",
+    "purpose": "Page-opening hero: eyebrow, large headline, optional intro copy and links, optional framed photo"
+  },
+  "contentPattern": {
+    "structure": "one row: text cell (eyebrow paragraph, heading, paragraphs, optional paragraph of links) and an optional image cell"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_8c341572c8ac",
+    "v_8c341572c8ac-2",
+    "v_32c74d5d82bc",
+    "v_6557e9c0e2f3",
+    "v_8c341572c8ac-1",
+    "v_0fc5dfc85013",
+    "v_5663bae29f1e",
+    "v_5a5b5b4ae514",
+    "v_79f8fa330f55",
+    "v_8c341572c8ac-3"
+  ],
+  "usage": {
+    "primaryVariantId": "v_8c341572c8ac",
+    "screenshots": [
+      "catalog/.blocks/v_8c341572c8ac/screenshots/block-28244adc7643.jpg",
+      "catalog/.blocks/v_8c341572c8ac-2/screenshots/block-8a24b980aa38.jpg",
+      "catalog/.blocks/v_32c74d5d82bc/screenshots/block-23716b3e951d.jpg",
+      "catalog/.blocks/v_6557e9c0e2f3/screenshots/block-70480ab58259.jpg",
+      "catalog/.blocks/v_8c341572c8ac-1/screenshots/block-5dc8c894fb55.jpg",
+      "catalog/.blocks/v_0fc5dfc85013/screenshots/block-830a94a0ec57.jpg",
+      "catalog/.blocks/v_5663bae29f1e/screenshots/block-735a2c4bd847.jpg",
+      "catalog/.blocks/v_5a5b5b4ae514/screenshots/block-e2372b76aa20.jpg",
+      "catalog/.blocks/v_79f8fa330f55/screenshots/block-59118b440ace.jpg",
+      "catalog/.blocks/v_8c341572c8ac-3/screenshots/block-4bdc18dce4b3.jpg"
+    ]
+  },
+  "reuseGuidance": "Use as the first block on landing, listing, contact and policy pages; the image is optional."
+}

@@ -1,0 +1,27 @@
+{
+  "variantName": "video-poster",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video + image + button",
+    "purpose": "Click-to-play video with poster image and caption bar"
+  },
+  "contentPattern": {
+    "structure": "one row: poster image, video link (YouTube, Vimeo or file) and optional caption text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_7b85666cad51"
+  ],
+  "usage": {
+    "primaryVariantId": "v_7b85666cad51",
+    "screenshots": [
+      "catalog/.blocks/v_7b85666cad51/screenshots/block-718ef3f30bb5.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for a single featured video; add `autoplay` only for silent background loops."
+}

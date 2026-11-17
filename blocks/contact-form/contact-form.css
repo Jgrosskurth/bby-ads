@@ -1,0 +1,292 @@
+/*
+ * Contact form. Source: bestbuyads.com .contact-form (campaign pages).
+ * Underline inputs with a "-" marker, floating labels, chevron select,
+ * bordered textarea with a character counter, outlined Submit button.
+ * Default colours are the source (light page) values; dark/gradient
+ * sections switch them to white for legibility.
+ */
+.contact-form {
+  --contact-form-line-color: currentcolor;
+  --contact-form-label-color: rgb(85 85 90);
+  --contact-form-marker-color: var(--color-purple);
+  --contact-form-button-color: var(--color-purple);
+  --contact-form-button-border: rgb(230 230 231);
+  --contact-form-button-background: transparent;
+  --contact-form-label-size: 16px;
+  --contact-form-label-line-height: 20px;
+  --contact-form-field-gap: 21px;
+
+  display: grid;
+  gap: 48px;
+}
+
+main .section.gradient .contact-form,
+main .section.dark .contact-form {
+  --contact-form-label-color: currentcolor;
+  --contact-form-marker-color: currentcolor;
+  --contact-form-button-border: var(--color-white);
+  --contact-form-button-background: var(--color-white);
+}
+
+.contact-form .contact-form-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 676px;
+  margin: 0 auto;
+}
+
+/* field: 30px gutter on the left holds the "-" marker */
+.contact-form .contact-form-field {
+  position: relative;
+  padding-left: 30px;
+}
+
+.contact-form .contact-form-field + .contact-form-field {
+  margin-top: var(--contact-form-field-gap);
+}
+
+.contact-form .contact-form-field:not(.contact-form-field-submit, .contact-form-field-checkbox)::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 4px;
+  width: 12px;
+  height: 3px;
+  background-color: var(--contact-form-marker-color);
+}
+
+/* floating label: sits over the empty control, floats up when focused or filled */
+.contact-form .contact-form-field label {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  padding: 17px 0;
+  color: var(--contact-form-label-color);
+  font-size: var(--contact-form-label-size);
+  font-weight: 400;
+  line-height: var(--contact-form-label-line-height);
+  pointer-events: none;
+  transition: top 0.2s ease-out, padding 0.2s ease-out, font-size 0.2s ease-out, line-height 0.2s ease-out;
+}
+
+.contact-form .contact-form-field-select label {
+  top: -4px;
+  padding: 2px 1px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.contact-form .contact-form-field input,
+.contact-form .contact-form-field select,
+.contact-form .contact-form-field textarea {
+  box-sizing: content-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 17px 0;
+  border: 0;
+  border-bottom: 2px solid var(--contact-form-line-color);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--contact-form-label-size);
+  font-weight: 400;
+  line-height: var(--contact-form-label-line-height);
+}
+
+.contact-form .contact-form-field input::placeholder,
+.contact-form .contact-form-field textarea::placeholder {
+  color: transparent;
+}
+
+/* select: native arrow replaced by a chevron */
+.contact-form .contact-form-field select {
+  width: calc(100% - 32px);
+  appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* empty select: hide the duplicate placeholder text, keep the underline colour */
+.contact-form .contact-form-field select:invalid {
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-form .contact-form-field select option {
+  color: var(--color-dark);
+}
+
+.contact-form .contact-form-field-select::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-right: 3px solid var(--contact-form-marker-color);
+  border-bottom: 3px solid var(--contact-form-marker-color);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* textarea: bordered box, label pinned top-left, counter bottom-right */
+.contact-form .contact-form-field textarea {
+  box-sizing: border-box;
+  height: 218px;
+  padding: 23px 12px 48px 3px;
+  border: 2px solid var(--contact-form-line-color);
+  resize: none;
+}
+
+.contact-form .contact-form-field-textarea label {
+  top: 0;
+  padding: 2px 3px;
+  font-size: 15px;
+  line-height: 18.75px;
+}
+
+.contact-form .contact-form-counter {
+  position: absolute;
+  right: 12px;
+  bottom: 30px;
+  color: var(--contact-form-label-color);
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.contact-form .contact-form-field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-form .contact-form-field-checkbox input {
+  width: auto;
+}
+
+.contact-form .contact-form-field-checkbox label {
+  position: static;
+  padding: 0;
+}
+
+/* copy-left (stacked): source textarea label sits 2px further in */
+.contact-form.copy-left .contact-form-field-textarea label {
+  left: 32px;
+}
+
+/* floated state for text inputs */
+.contact-form .contact-form-field:not(.contact-form-field-checkbox):has(input:focus, input:not(:placeholder-shown)) label {
+  top: -4px;
+  padding: 2px 1px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.contact-form .contact-form-field input:focus-visible,
+.contact-form .contact-form-field select:focus-visible,
+.contact-form .contact-form-field textarea:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* submit: outlined button (source .btn-submit) */
+.contact-form .contact-form-field-submit {
+  margin-top: 18px;
+}
+
+main .contact-form .contact-form-field-submit button.button {
+  display: inline-block;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 46px;
+  border: 2px solid var(--contact-form-button-border);
+  border-radius: 0;
+  background: var(--contact-form-button-background);
+  color: var(--contact-form-button-color);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23px;
+  text-align: center;
+}
+
+main .contact-form .contact-form-field-submit button.button::before,
+main .contact-form .contact-form-field-submit button.button::after {
+  content: none;
+}
+
+main .contact-form .contact-form-field-submit button.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.contact-form .contact-form-status {
+  margin: 18px 0 0 30px;
+}
+
+.contact-form .contact-form-status:empty {
+  display: none;
+}
+
+/*
+ * copy-left: large heading + copy beside the form (source .advertisers,
+ * advertiser landing pages). Stacked below 900px, two columns above.
+ */
+.contact-form.copy-left {
+  gap: 40px;
+}
+
+.contact-form.copy-left .contact-form-copy h2 {
+  margin-bottom: 30px;
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1;
+}
+
+.contact-form.copy-left .contact-form-copy p {
+  font-size: var(--body-font-size-s);
+  line-height: 19px;
+}
+
+.contact-form.copy-left .contact-form-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.contact-form.copy-left .contact-form-form {
+  max-width: none;
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .contact-form {
+    --contact-form-label-size: 24px;
+    --contact-form-label-line-height: 30px;
+    --contact-form-field-gap: 18px;
+  }
+
+  .contact-form .contact-form-field-select::after {
+    top: 32px;
+  }
+
+  .contact-form.copy-left {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+    align-items: start;
+  }
+
+  .contact-form.copy-left .contact-form-copy {
+    max-width: 568px;
+  }
+
+  .contact-form.copy-left .contact-form-copy p {
+    font-size: var(--body-font-size-m);
+    line-height: 23px;
+  }
+
+  .contact-form.copy-left .contact-form-field-textarea label {
+    left: 30px;
+  }
+
+  .contact-form.copy-left.contact-form-no-copy {
+    grid-template-columns: 1fr;
+  }
+}

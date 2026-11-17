@@ -1,0 +1,27 @@
+{
+  "variantName": "announcement-bar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + link",
+    "purpose": "Site-wide dismissible strip with one line of text and a link"
+  },
+  "contentPattern": {
+    "structure": "one row, one cell: announcement text with an inline link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_9e9dd85fe9ed"
+  ],
+  "usage": {
+    "primaryVariantId": "v_9e9dd85fe9ed",
+    "screenshots": [
+      "catalog/.blocks/v_9e9dd85fe9ed/screenshots/block-7af9d89bbf17.jpg"
+    ]
+  },
+  "reuseGuidance": "Use once at the top of a page for a site-wide announcement; the close button hides it for the session."
+}

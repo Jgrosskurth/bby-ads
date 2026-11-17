@@ -1,0 +1,78 @@
+/*
+ * columns-intro: statement heading beside a wider paragraph.
+ * Source: bestbuyads.com .threeCardComponent .first-row
+ * (.col-lg-4 .title h2 | .col-lg-8 .subText p).
+ * Text colour comes from the section style (light | dark | gradient).
+ */
+
+.columns-intro .columns-intro-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.columns-intro .columns-intro-row + .columns-intro-row {
+  margin-top: 48px;
+}
+
+.columns-intro .columns-intro-heading,
+.columns-intro .columns-intro-body {
+  min-width: 0;
+}
+
+.columns-intro .columns-intro-heading > :first-child,
+.columns-intro .columns-intro-body > :first-child {
+  margin-top: 0;
+}
+
+.columns-intro .columns-intro-heading > :last-child,
+.columns-intro .columns-intro-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* source h2 .heading2: 46px / 46px at every width */
+.columns-intro .columns-intro-heading h2 {
+  font-size: 46px;
+  line-height: 46px;
+}
+
+/* source .subText p: 15px / 18.75px mobile, 18px / 22.5px desktop */
+.columns-intro .columns-intro-body,
+.columns-intro .columns-intro-body p {
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height);
+}
+
+@media (width >= 900px) {
+  /* source col-lg-4 | col-lg-8: heading third, body two thirds */
+  .columns-intro .columns-intro-row {
+    flex-direction: row;
+    gap: 42px;
+  }
+
+  .columns-intro .columns-intro-heading {
+    flex: 1;
+  }
+
+  .columns-intro .columns-intro-body {
+    flex: 2;
+  }
+
+  .columns-intro .columns-intro-body,
+  .columns-intro .columns-intro-body p {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+/*
+ * Source column: .col-lg-10.mx-auto (content + 8px gutter) > .row.first-row (-12px margins)
+ * > .col-lg-4 (12px padding): 1156px at x=142, text at x=154 in line with the cards below.
+ */
+@media (width >= 992px) {
+  .columns-intro {
+    box-sizing: border-box;
+    max-width: calc((100% + 8px) * 5 / 6 + 16px);
+    margin-inline: auto;
+    padding-inline: 12px;
+  }
+}

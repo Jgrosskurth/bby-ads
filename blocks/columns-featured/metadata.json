@@ -1,0 +1,27 @@
+{
+  "variantName": "columns-featured",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + image",
+    "purpose": "Featured case study: eyebrow label and title beside a large image"
+  },
+  "contentPattern": {
+    "structure": "one row: a text cell (eyebrow paragraph, heading, optional link) and an image cell"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_d5aad29b199d"
+  ],
+  "usage": {
+    "primaryVariantId": "v_d5aad29b199d",
+    "screenshots": [
+      "catalog/.blocks/v_d5aad29b199d/screenshots/block-384c15c6cce8.jpg"
+    ]
+  },
+  "reuseGuidance": "Use to spotlight one featured item on a listing page."
+}

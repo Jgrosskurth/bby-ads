@@ -1,0 +1,77 @@
+/*
+ * Best Buy Ads brand tokens.
+ * Source: bestbuyads.com computed styles (rmn.html, Home.html, insights article).
+ * Raw extraction: migration-work/brand.json
+ */
+
+:root {
+  /* palette */
+  --color-dark: #1d252c;
+  --color-light: #f0f0f0;
+  --color-white: #fff;
+  --color-purple: #7026bf;
+  --color-yellow: #fff200;
+  --color-blue: #0046be;
+  --color-grey: #c5cbd5;
+  --gradient-brand: linear-gradient(135deg, var(--color-purple) 15.44%, var(--color-blue) 86.03%);
+
+  /* semantic colours (default = light page, as on source "lightView" pages) */
+  --background-color: var(--color-light);
+  --light-color: var(--color-light);
+  --dark-color: var(--color-dark);
+  --text-color: var(--color-dark);
+  --link-color: var(--color-purple);
+  --link-hover-color: var(--color-purple);
+  --heading-emphasis-color: var(--color-purple);
+
+  /* fonts: Human BBY is self-hosted (styles/fonts.css) */
+  --body-font-family: "Human BBY", arial, helvetica, sans-serif;
+  --heading-font-family: "Human BBY", arial, helvetica, sans-serif;
+
+  /* body sizes (mobile) */
+  --body-font-size-m: 18px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 13px;
+  --body-line-height: 1.25;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 38px;
+  --heading-font-size-xl: 32px;
+  --heading-font-size-l: 30px;
+  --heading-font-size-m: 28px;
+  --heading-font-size-s: 24px;
+  --heading-font-size-xs: 20px;
+  --heading-line-height: 1;
+
+  /* layout */
+  --content-max-width: 1440px;
+  --content-narrow-width: 700px;
+  --content-padding: 20px;
+  --section-padding: 40px;
+  --nav-height: 56px;
+
+  /* motion */
+  --transition-cta: 0.3s ease-out;
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes */
+    --body-font-size-m: 18px;
+    --body-font-size-s: 15px;
+    --body-font-size-xs: 13px;
+
+    /* heading sizes (source h1-h6 / .heading1-6) */
+    --heading-font-size-xxl: 86px;
+    --heading-font-size-xl: 46px;
+    --heading-font-size-l: 38px;
+    --heading-font-size-m: 32px;
+    --heading-font-size-s: 30px;
+    --heading-font-size-xs: 24px;
+
+    /* layout */
+    --content-padding: 40px;
+    --section-padding: 50px;
+    --nav-height: 78px;
+  }
+}

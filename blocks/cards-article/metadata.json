@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "Row of article teasers: image, headline, optional text, linking to the article"
+  },
+  "contentPattern": {
+    "structure": "one row per card: image cell (optional) and a body cell with headline, optional text and link"
+  },
+  "options": [
+    {
+      "class": "no-images",
+      "label": "No Images"
+    }
+  ],
+  "memberVariantIds": [
+    "v_939aff2f5d6b",
+    "v_6733738a0f9a"
+  ],
+  "usage": {
+    "primaryVariantId": "v_939aff2f5d6b",
+    "screenshots": [
+      "catalog/.blocks/v_939aff2f5d6b/screenshots/block-bf2616e73e3b.jpg",
+      "catalog/.blocks/v_6733738a0f9a/screenshots/block-9ece2f3417be.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for article/case-study teaser grids; add `no-images` for staggered text-only teasers with CTA."
+}

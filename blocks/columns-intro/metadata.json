@@ -1,0 +1,27 @@
+{
+  "variantName": "columns-intro",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text",
+    "purpose": "Section intro: statement heading beside a wider paragraph, no media"
+  },
+  "contentPattern": {
+    "structure": "one row: heading cell and body-copy cell (or both in one cell; the heading is split out)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_a8c5f9ee08dd"
+  ],
+  "usage": {
+    "primaryVariantId": "v_a8c5f9ee08dd",
+    "screenshots": [
+      "catalog/.blocks/v_a8c5f9ee08dd/screenshots/block-18b2c15f3913.jpg"
+    ]
+  },
+  "reuseGuidance": "Use to open a section with a statement and supporting copy; use columns-feature when there is media."
+}

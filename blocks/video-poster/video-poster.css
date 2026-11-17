@@ -1,0 +1,97 @@
+/* source: featured video fills the section content box (1360px at 1440, 335px at 375) */
+.video-poster {
+  color: var(--color-dark);
+  max-width: 100%;
+}
+
+/* source: in-copy videos sit in the 700px body column */
+.video-poster.inline {
+  max-width: var(--content-narrow-width);
+  margin: 0 auto;
+}
+
+.video-poster .video-poster-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+/* source: <video> is absolutely positioned with object-fit contain */
+.video-poster .video-poster-stage video,
+.video-poster .video-poster-embed {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-poster .video-poster-stage video {
+  object-fit: contain;
+}
+
+.video-poster .video-poster-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-poster .video-poster-placeholder {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.video-poster .video-poster-placeholder picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-poster .video-poster-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* source: .vjs-big-play-button, transparent with an 88px svg (50px wide on mobile) */
+.video-poster .video-poster-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.video-poster .video-poster-play svg {
+  display: block;
+  width: 50px;
+  height: 88px;
+}
+
+.video-poster .video-poster-play:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+.video-poster .video-poster-caption {
+  padding: 8px 16px;
+}
+
+.video-poster .video-poster-caption p {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .video-poster .video-poster-play svg {
+    width: 88px;
+  }
+}

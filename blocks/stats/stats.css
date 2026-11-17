@@ -1,0 +1,400 @@
+/* stats: values from bestbuyads.com .statComponent (computed styles, 1440 / 375) */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* intro: heading + copy */
+.stats .stats-intro h2 {
+  margin-bottom: 18px;
+}
+
+.stats .stats-intro p {
+  font-size: var(--body-font-size-s);
+  line-height: 18px;
+}
+
+.stats .stats-intro > :last-child {
+  margin-bottom: 0;
+}
+
+/* figures */
+.stats .stats-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.stats .stats-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-left: 20px;
+  border-left: 2px solid currentcolor;
+}
+
+.stats .stats-value {
+  margin: 0;
+  font-size: 86px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.stats .stats-value em,
+.stats .stats-value strong,
+.stats .stats-suffix {
+  color: var(--heading-emphasis-color);
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.stats .stats-count {
+  display: inline-block;
+}
+
+.stats .stats-caption {
+  max-width: 8.5em;
+  margin-top: 64px;
+  font-size: var(--body-font-size-s);
+}
+
+.stats .stats-caption p {
+  margin: 0;
+  font-size: inherit;
+  line-height: 18px;
+}
+
+.stats .stats-media {
+  margin-top: 24px;
+}
+
+.stats .stats-media img,
+.stats .stats-media svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* default look: decorative bar chart (approximates the source Lottie "DataMorph" animation) */
+.stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-item:where(:not(:has(.stats-media)))::after {
+  content: "";
+  justify-self: end;
+  width: 180px;
+  margin-top: 102px;
+  aspect-ratio: 440 / 165;
+  background: linear-gradient(90deg, rgb(121 32 197), rgb(61 52 197), rgb(1 71 196));
+  mask:
+    linear-gradient(#000 0 0) 0 100% / 9.35% 9% no-repeat,
+    linear-gradient(#000 0 0) 12.54% 100% / 9.35% 25% no-repeat,
+    linear-gradient(#000 0 0) 25.07% 100% / 9.35% 25% no-repeat,
+    linear-gradient(#000 0 0) 37.61% 100% / 9.35% 39% no-repeat,
+    linear-gradient(#000 0 0) 50.14% 100% / 9.35% 70% no-repeat,
+    linear-gradient(#000 0 0) 62.68% 100% / 9.35% 54% no-repeat,
+    linear-gradient(#000 0 0) 75.21% 100% / 9.35% 70% no-repeat,
+    linear-gradient(#000 0 0) 87.75% 100% / 9.35% 85% no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 9.35% 100% no-repeat;
+}
+
+/* heading-above: smaller figures, gradient bar under each stat */
+.stats.heading-above .stats-intro h2,
+.stats.heading-above-staggered .stats-intro h2 {
+  font-size: 46px;
+  line-height: 46px;
+}
+
+.stats.heading-above .stats-item,
+.stats.heading-above-staggered .stats-item {
+  padding-top: 20px;
+}
+
+.stats.heading-above .stats-value,
+.stats.heading-above-staggered .stats-value {
+  font-size: 46px;
+  font-weight: 400;
+}
+
+.stats.heading-above .stats-caption,
+.stats.heading-above-staggered .stats-caption {
+  max-width: 10em;
+  margin-top: 33px;
+}
+
+.stats.heading-above .stats-item::after,
+.stats.heading-above-staggered .stats-item::after {
+  content: "";
+  height: 26px;
+  margin-top: 20px;
+  margin-left: -20px;
+  background: var(--gradient-brand);
+}
+
+/* row: figure + short caption with footnote (source: statsHighlight, 375 / 1440) */
+.stats.row .stats-list {
+  gap: 100px;
+}
+
+.stats.row .stats-item {
+  padding-left: 24px;
+}
+
+.stats.row .stats-caption {
+  max-width: 189px;
+  margin-top: 20px;
+  font-size: var(--body-font-size-s);
+}
+
+.stats.row .stats-caption p {
+  line-height: 16.5px;
+}
+
+.stats.row .stats-caption sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+/* heading-above-staggered: intro statement, a large lead figure with chart, then smaller figures */
+.stats.heading-above-staggered {
+  gap: 15px;
+}
+
+.stats.heading-above-staggered .stats-intro h2 {
+  max-width: 73%;
+  font-size: var(--heading-font-size-s);
+  line-height: 46px;
+}
+
+.stats.heading-above-staggered .stats-item:first-child {
+  padding-top: 35px;
+}
+
+.stats.heading-above-staggered .stats-item:first-child .stats-value {
+  font-size: 86px;
+  font-weight: 300;
+}
+
+.stats.heading-above-staggered .stats-item:first-child .stats-caption {
+  max-width: 8.5em;
+  margin-top: 64px;
+}
+
+/* lead chart: same bars as the default look (source Lottie "DataMorph_Alt") */
+.stats.heading-above-staggered .stats-item:first-child::after {
+  justify-self: end;
+  width: 180px;
+  height: auto;
+  margin-top: 84px;
+  margin-left: 0;
+  aspect-ratio: 440 / 165;
+  background: linear-gradient(90deg, rgb(121 32 197), rgb(61 52 197), rgb(1 71 196));
+  mask:
+    linear-gradient(#000 0 0) 0 100% / 9.35% 9% no-repeat,
+    linear-gradient(#000 0 0) 12.54% 100% / 9.35% 25% no-repeat,
+    linear-gradient(#000 0 0) 25.07% 100% / 9.35% 25% no-repeat,
+    linear-gradient(#000 0 0) 37.61% 100% / 9.35% 39% no-repeat,
+    linear-gradient(#000 0 0) 50.14% 100% / 9.35% 70% no-repeat,
+    linear-gradient(#000 0 0) 62.68% 100% / 9.35% 54% no-repeat,
+    linear-gradient(#000 0 0) 75.21% 100% / 9.35% 70% no-repeat,
+    linear-gradient(#000 0 0) 87.75% 100% / 9.35% 85% no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 9.35% 100% no-repeat;
+}
+
+.stats.heading-above-staggered .stats-item:not(:first-child) .stats-caption {
+  max-width: 146px;
+}
+
+@media (width >= 900px) {
+  .stats .stats-intro p {
+    max-width: 384px;
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+  }
+
+  .stats .stats-item {
+    padding-left: 38px;
+  }
+
+  .stats .stats-caption {
+    font-size: var(--body-font-size-m);
+  }
+
+  .stats .stats-caption p {
+    line-height: var(--body-line-height);
+  }
+
+  /* default: intro (4 of 12 columns) beside the figure (7 of 12 columns) */
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered, .stats-no-intro)) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered, .stats-no-intro)) .stats-intro {
+    flex: 0 0 calc(100% * 4 / 12);
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered, .stats-no-intro)) .stats-list {
+    flex: 0 0 calc(100% * 7 / 12);
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where(:not([data-count='1'])) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-value {
+    grid-column: 1 / -1;
+    font-size: 216px;
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-caption {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    margin-top: 68px;
+  }
+
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-item:where(:not(:has(.stats-media)))::after {
+    grid-row: 2;
+    grid-column: 2;
+    width: 396px;
+    margin-top: 68px;
+  }
+
+  /* row: figures only, side by side */
+  .stats.row .stats-list,
+  .stats.stats-no-intro .stats-list {
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  /* row: two 449px columns centred in 8 of 12 columns */
+  .stats.row .stats-list {
+    width: calc(100% * 8 / 12);
+    max-width: 898px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .stats.row .stats-item {
+    padding-left: 40px;
+  }
+
+  .stats.row .stats-value {
+    font-size: 100px;
+  }
+
+  .stats.row .stats-caption {
+    max-width: 285px;
+    margin-top: 20px;
+    font-size: var(--body-font-size-s);
+  }
+
+  .stats.row .stats-caption p {
+    line-height: 16.5px;
+  }
+
+  /* heading-above / heading-above-staggered: intro stacked above a row of stats */
+  .stats.heading-above,
+  .stats.heading-above-staggered {
+    gap: 137px;
+  }
+
+  .stats.heading-above .stats-intro,
+  .stats.heading-above-staggered .stats-intro {
+    max-width: 50%;
+  }
+
+  .stats.heading-above .stats-list,
+  .stats.heading-above-staggered .stats-list {
+    width: 76.5%;
+    margin-left: auto;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+  }
+
+  .stats.heading-above .stats-item,
+  .stats.heading-above-staggered .stats-item {
+    padding-top: 0;
+  }
+
+  .stats.heading-above .stats-value,
+  .stats.heading-above-staggered .stats-value {
+    font-size: 86px;
+  }
+
+  .stats.heading-above .stats-caption,
+  .stats.heading-above-staggered .stats-caption {
+    margin-top: 56px;
+  }
+
+  .stats.heading-above .stats-item::after,
+  .stats.heading-above-staggered .stats-item::after {
+    height: 24px;
+    margin-top: 26px;
+    margin-left: -38px;
+  }
+
+  /* heading-above-staggered: lead figure in the right half, smaller figures in a row below */
+  .stats.heading-above-staggered {
+    gap: 0;
+  }
+
+  .stats.heading-above-staggered .stats-intro h2 {
+    max-width: none;
+    font-size: 46px;
+  }
+
+  .stats.heading-above-staggered .stats-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 137px;
+  }
+
+  /* lead starts at the container midpoint: (50% - 23.5%) of the 76.5% list */
+  .stats.heading-above-staggered .stats-item:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(8.5em, 1fr) minmax(0, 396px);
+    column-gap: 24px;
+    margin-top: -20px;
+    margin-left: calc(100% * 26.5 / 76.5);
+    padding-top: 0;
+  }
+
+  .stats.heading-above-staggered .stats-item:first-child .stats-value {
+    grid-column: 1 / -1;
+    font-size: clamp(112px, 19.26vw - 61.3px, 216px);
+    white-space: nowrap;
+  }
+
+  .stats.heading-above-staggered .stats-item:first-child .stats-caption {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    margin-top: 68px;
+  }
+
+  .stats.heading-above-staggered .stats-item:first-child::after {
+    grid-row: 2;
+    grid-column: 2;
+    width: 100%;
+    margin-top: 68px;
+  }
+
+  /* smaller figures: top-aligned values, captions and bars bottom-aligned across the row */
+  .stats.heading-above-staggered .stats-item:not(:first-child) {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .stats.heading-above-staggered .stats-item:not(:first-child) .stats-caption {
+    align-self: end;
+    max-width: 174px;
+  }
+}

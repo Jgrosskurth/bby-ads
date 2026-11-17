@@ -1,0 +1,118 @@
+/*
+ * Audience cloud: framed photo + white circle of drifting audience terms.
+ * Values from source computed styles (bestbuyads.com Home.html .audienceComponent).
+ * Mobile is the base; desktop layout at >= 900px.
+ */
+
+.audience-cloud {
+  /* the circle bleeds to the viewport edge on mobile, then is clipped there */
+  margin-right: calc(-1 * var(--content-padding));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* photo sitting on an offset purple-gradient frame with a chamfered top-right corner */
+.audience-cloud .audience-cloud-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  margin: 184px 0 0 20px;
+  padding: 30px 0 0 30px;
+}
+
+.audience-cloud .audience-cloud-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  aspect-ratio: 1;
+  background: var(--gradient-brand);
+  clip-path: polygon(0 0, 64.6% 0, 100% 35.4%, 100% 100%, 0 100%);
+}
+
+.audience-cloud .audience-cloud-image picture {
+  display: block;
+}
+
+.audience-cloud .audience-cloud-image img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* white circle that clips the rows of words */
+.audience-cloud .audience-cloud-words {
+  position: relative;
+  flex-shrink: 0;
+  width: 500px;
+  aspect-ratio: 1;
+  margin: 41px 0 46px;
+  overflow: hidden;
+  border-radius: 100%;
+  clip-path: circle(50%);
+  background-color: var(--color-white);
+}
+
+.audience-cloud .audience-cloud-track {
+  position: absolute;
+  top: -219px;
+  left: -106px;
+  width: 1520px;
+}
+
+.audience-cloud .audience-cloud-line {
+  font-family: var(--body-font-family);
+  font-size: 86px;
+  font-weight: 300;
+  line-height: 86px;
+  color: var(--color-dark);
+  white-space: nowrap;
+  transform: translate3d(calc(var(--audience-cloud-drift, 0) * -1%), 0, 0);
+}
+
+.audience-cloud .audience-cloud-line:nth-child(even) {
+  transform: translate3d(calc(var(--audience-cloud-drift, 0) * 1%), 0, 0);
+}
+
+.audience-cloud .audience-cloud-highlight {
+  color: var(--color-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience-cloud .audience-cloud-line,
+  .audience-cloud .audience-cloud-line:nth-child(even) {
+    transform: none;
+  }
+}
+
+@media (width >= 900px) {
+  .audience-cloud {
+    margin-right: 0;
+    flex-direction: row;
+  }
+
+  .audience-cloud .audience-cloud-image {
+    width: min(350px, 24.3vw);
+    margin: min(100px, 6.94vw) 0 0;
+    padding: min(50px, 3.47vw) 0 0 min(50px, 3.47vw);
+  }
+
+  .audience-cloud .audience-cloud-image::before {
+    width: min(350px, 24.3vw);
+  }
+
+  .audience-cloud .audience-cloud-words {
+    width: min(810px, 56.25vw);
+    margin: min(296px, 20.56vw) min(60px, 4.17vw) 50px auto;
+  }
+
+  .audience-cloud .audience-cloud-track {
+    top: -65px;
+  }
+}

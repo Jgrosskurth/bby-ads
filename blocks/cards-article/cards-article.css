@@ -1,0 +1,251 @@
+/*
+ * cards-article: article teaser cards.
+ * Source: bestbuyads.com .article-carousel-component .home-carousel-container (row of 3),
+ * .insightCardWrapper (long listing grid), .capabilities-carousel-container (logo cards),
+ * .adsDetailComponent (text-only teasers, `no-images`).
+ */
+
+/* row of cards: horizontal slider on mobile, 3 equal columns on desktop */
+.cards-article > ul {
+  display: grid;
+  grid-auto-columns: calc(85vw - 32.5px);
+  grid-auto-flow: column;
+  gap: 50px;
+  margin: 0 calc(-1 * var(--content-padding)) 0 0;
+  padding: 0 var(--content-padding) 0 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-article > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-article .cards-article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cards-article .cards-article-card-image {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-article .cards-article-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* logo cards: image without a title (source .capabilities-carousel-container .card-container) */
+.cards-article .cards-article-card-logo .cards-article-card-image img {
+  width: auto;
+  max-width: 100%;
+  height: 45px;
+  object-fit: contain;
+}
+
+.cards-article .cards-article-card-body {
+  padding: 18px 0 4px;
+}
+
+.cards-article .cards-article-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-article .cards-article-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* article title (source .card-box .card-title: 30px / 1.1, 24px on mobile) */
+.cards-article .cards-article-card-body :is(h2, h3, h4) {
+  font-size: var(--heading-font-size-s);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.cards-article .cards-article-card-body :is(h2, h3, h4) a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the single card link covers the whole card, like the source <a class="slider-card-container"> */
+.cards-article .cards-article-card-linked .cards-article-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cards-article .cards-article-card-linked:hover .cards-article-card-image img {
+  transform: scale(1.1);
+}
+
+.cards-article .cards-article-card-linked:hover :is(h2, h3, h4),
+.cards-article .cards-article-card-linked:hover :is(h2, h3, h4) a:any-link {
+  color: var(--color-purple);
+  text-decoration: none;
+}
+
+/* logo row: one logo per view on mobile */
+.cards-article > ul:has(> .cards-article-card-logo) {
+  grid-auto-columns: 100%;
+  gap: 0;
+  padding-right: 0;
+}
+
+.cards-article .cards-article-card-logo .cards-article-card-body {
+  padding: 40px 41px 0 0;
+}
+
+.cards-article .cards-article-card-logo .cards-article-card-body p {
+  font-size: var(--body-font-size-s);
+  line-height: 1.25;
+}
+
+/* long listing grid (insights, case studies): stacked on mobile (source .insightCardWrapper) */
+.cards-article > ul:has(> li:nth-child(4)) {
+  grid-template-columns: 1fr;
+  grid-auto-columns: auto;
+  grid-auto-flow: row;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+@media (width >= 600px) {
+  .cards-article > ul {
+    grid-auto-columns: calc(216.56px + 14.51vw);
+    gap: 30px;
+  }
+
+  .cards-article > ul:has(> .cards-article-card-logo) {
+    grid-auto-columns: calc(169.47px + 17.65vw);
+    gap: 0;
+  }
+
+  .cards-article .cards-article-card-logo .cards-article-card-body {
+    padding-right: 40px;
+  }
+
+  .cards-article > ul:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
+  }
+
+  .cards-article > ul:has(> li:nth-child(4)) .cards-article-card-linked :is(h2, h3, h4) {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+}
+
+@media (width >= 900px) {
+  /* source: slick-track flex, slides flex: 1, middle slide margin 0 6.4% */
+  .cards-article > ul,
+  .cards-article > ul:has(> .cards-article-card-logo) {
+    grid-auto-columns: 1fr;
+    column-gap: 6.4%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* logo carousel: middle slide margin 0 2.4% */
+  .cards-article > ul:has(> .cards-article-card-logo) {
+    column-gap: 2.4%;
+  }
+
+  .cards-article .cards-article-card-logo .cards-article-card-body p {
+    font-size: var(--body-font-size-m);
+  }
+
+  /* listing grid: 29.18% cards, middle card margin 0 6.1%, 40px below each card */
+  .cards-article > ul:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 6.1%;
+  }
+}
+
+/*
+ * Source column: .row.gx-2 (content + 8px) > .col-lg-10.mx-auto, so the cards sit in a
+ * centred 10/12 column (1132px carousel inside 4px column padding, 1140px listing grid at 1440).
+ * Unlinked profile cards (speakers) and text teasers keep the full content width.
+ */
+@media (width >= 992px) {
+  .cards-article:not(.no-images):has(> ul > :is(.cards-article-card-linked, .cards-article-card-logo)) {
+    max-width: calc((100% + 8px) * 5 / 6 - 8px);
+    margin-inline: auto;
+  }
+
+  .cards-article:not(.no-images):has(> ul > li:nth-child(4)):has(> ul > .cards-article-card-linked) {
+    max-width: calc((100% + 8px) * 5 / 6);
+  }
+}
+
+/* no-images: text-only teasers (heading + text + CTA), zigzag left / right (source .adsDetailComponent) */
+main .cards-article.no-images > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.cards-article.no-images .cards-article-card-body {
+  padding: 0;
+}
+
+.cards-article.no-images .cards-article-card-body :is(h2, h3, h4) {
+  margin-bottom: 18px;
+  font-size: var(--heading-font-size-xl);
+  line-height: 1;
+}
+
+.cards-article.no-images .cards-article-card-body p {
+  font-size: var(--body-font-size-s);
+}
+
+.cards-article.no-images .cards-article-card-body p:has(+ .button-container, + .button-wrapper) {
+  margin-bottom: 40px;
+}
+
+/* text teasers keep only their CTA clickable, like the source */
+.cards-article.no-images .cards-article-card-linked .cards-article-card-link::after {
+  content: none;
+}
+
+.cards-article.no-images .cards-article-card-linked:hover :is(h2, h3, h4) {
+  color: inherit;
+}
+
+@media (width >= 900px) {
+  main .cards-article.no-images > ul {
+    gap: 100px;
+  }
+
+  /* text column: col-lg-6 > col-lg-9 mx-auto > 94.5% */
+  .cards-article.no-images .cards-article-card {
+    width: 35.4%;
+    margin-left: 7.4%;
+  }
+
+  .cards-article.no-images .cards-article-card:nth-child(even) {
+    margin-left: 57.4%;
+  }
+
+  .cards-article.no-images .cards-article-card-body p {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+/* unlinked profile cards (name + title + company lines, /wegotnext speakers): lines stack tight */
+.cards-article:not(.no-images) .cards-article-card:not(.cards-article-card-linked, .cards-article-card-logo) .cards-article-card-body p {
+  margin-bottom: 0;
+}

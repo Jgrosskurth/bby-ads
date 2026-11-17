@@ -1,0 +1,190 @@
+/*
+ * hero-page (source: .sitepagehero / .audience-hero-component)
+ * Colours are inherited from the section (dark / light / gradient);
+ * the rule, dot grid and text all follow currentcolor.
+ */
+.hero-page {
+  --hero-page-dot-color: color-mix(in srgb, currentcolor 15%, transparent);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* decorative dot grid (source: canvas.rippleCanvas) */
+.hero-page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 40px;
+  bottom: 53px;
+  width: 261px;
+  height: 131px;
+  background-image: radial-gradient(circle, var(--hero-page-dot-color) 0.8px, transparent 1.3px);
+  background-size: 16.33px 16.33px;
+  pointer-events: none;
+}
+
+.hero-page .hero-page-content,
+.hero-page .hero-page-media {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-page .hero-page-content {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 72px;
+}
+
+.hero-page .hero-page-eyebrow {
+  margin: 0 0 40px;
+}
+
+/* heading + intro copy, with the source's 2px left rule */
+.hero-page .hero-page-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+}
+
+.hero-page .hero-page-text::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -10px;
+  left: 0;
+  width: 2px;
+  background-color: currentcolor;
+}
+
+.hero-page .hero-page-text:not(:has(.hero-page-body))::before {
+  bottom: 26px;
+}
+
+.hero-page .hero-page-title {
+  margin: 0 0 40px;
+}
+
+.hero-page .hero-page-body {
+  margin-top: 23px;
+}
+
+.hero-page .hero-page-body > :first-child {
+  margin-top: 0;
+}
+
+.hero-page .hero-page-body > :last-child {
+  margin-bottom: 0;
+}
+
+.hero-page .hero-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* framed photo: purple-to-blue offset frame with a chamfered corner */
+.hero-page .hero-page-media {
+  isolation: isolate;
+}
+
+/* the frame sits 10% of the photo width up and left of it */
+.hero-page .hero-page-media picture {
+  position: relative;
+  display: block;
+  margin: calc(100% / 11) 0 0 calc(100% / 11);
+}
+
+.hero-page .hero-page-media picture::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  left: -10%;
+  width: 75%;
+  height: 100%;
+  background: var(--gradient-brand);
+  clip-path: polygon(0 0, 86.67% 0, 100% 10%, 100% 100%, 0 100%);
+}
+
+.hero-page .hero-page-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.hero-page:not(.hero-page-no-media) .hero-page-content {
+  padding-bottom: 40px;
+}
+
+/* stacked photo leaves no free area for the dot grid on small screens */
+.hero-page:not(.hero-page-no-media)::before {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .hero-page {
+    flex-direction: row;
+  }
+
+  .hero-page::before {
+    left: 14.85%;
+    bottom: 49px;
+    width: 72%;
+    height: 210px;
+    background-size: calc(100% / 37) 26.25px;
+  }
+
+  .hero-page .hero-page-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 37px 0 112px;
+  }
+
+  .hero-page .hero-page-text {
+    padding-left: 42px;
+  }
+
+  .hero-page .hero-page-text::before {
+    top: 10px;
+  }
+
+  .hero-page .hero-page-text:not(:has(.hero-page-body))::before {
+    bottom: 19px;
+  }
+
+  /* with a photo: 5/12 text column, photo centred on the block height */
+  .hero-page:not(.hero-page-no-media) {
+    min-height: 901px;
+  }
+
+  .hero-page:not(.hero-page-no-media)::before {
+    display: block;
+    left: 25.9%;
+    bottom: 50px;
+    height: 552px;
+  }
+
+  .hero-page:not(.hero-page-no-media) .hero-page-content {
+    flex: 0 0 calc(100% * 5 / 12);
+  }
+
+  .hero-page:not(.hero-page-no-media) .hero-page-body p {
+    max-width: 425px;
+  }
+
+  .hero-page:not(.hero-page-no-media) .hero-page-media {
+    flex: 0 1 550px;
+    align-self: center;
+    margin: 0 0 0 auto;
+  }
+}
+
+/* heading emphasis is yellow on dark heroes (source: span.text-color-yellow), purple on light */
+.section.dark .hero-page :is(h1, h2) em {
+  color: var(--color-yellow);
+}

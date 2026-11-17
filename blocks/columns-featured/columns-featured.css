@@ -1,0 +1,95 @@
+/*
+ * columns-featured: featured item on a listing page (source: section.featuredInsightWrapper).
+ * Colours are inherited from the section (dark / light); the title link follows the text colour.
+ */
+
+/* source: 100px above the block; the wrapper margin / section padding already supply part of it */
+.columns-featured {
+  padding-top: calc(100px - var(--section-padding));
+}
+
+.columns-featured .columns-featured-row {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.columns-featured .columns-featured-row + .columns-featured-row {
+  margin-top: 80px;
+}
+
+/* image above the text on mobile, 8px inset from the text edge */
+.columns-featured .columns-featured-media {
+  order: -1;
+  padding: 0 8px;
+}
+
+.columns-featured .columns-featured-media a {
+  display: block;
+}
+
+.columns-featured .columns-featured-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.columns-featured .columns-featured-text > :first-child {
+  margin-top: 0;
+}
+
+.columns-featured .columns-featured-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* label (source h2.paragraph: 15px / 18.75px, 18px on desktop) */
+.columns-featured .columns-featured-eyebrow {
+  margin: 0 0 18px;
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height);
+}
+
+/* title (source a.heading2: 30px / 33px, 46px / 46px on desktop) */
+.columns-featured .columns-featured-text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: var(--heading-font-size-l);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.columns-featured .columns-featured-text :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  /* source: col-lg-5 text (440 of 1368px) centred beside a col-lg-6 image starting at the midpoint */
+  .columns-featured .columns-featured-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .columns-featured .columns-featured-text {
+    flex: 0 0 32.16%;
+    min-width: 0;
+  }
+
+  .columns-featured .columns-featured-media {
+    flex: 0 0 50%;
+    order: 0;
+    padding: 0;
+  }
+
+  .columns-featured .columns-featured-eyebrow {
+    font-size: var(--body-font-size-m);
+  }
+
+  .columns-featured .columns-featured-text :is(h1, h2, h3, h4, h5, h6) {
+    font-size: var(--heading-font-size-xl);
+    line-height: 1;
+  }
+}

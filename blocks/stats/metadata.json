@@ -1,0 +1,50 @@
+{
+  "variantName": "stats",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + icon",
+    "purpose": "Large animated statistics with captions, optionally beside or below an intro"
+  },
+  "contentPattern": {
+    "structure": "optional intro row (heading and copy); one row per stat: figure (e.g. 200M+), caption, optional chart image"
+  },
+  "options": [
+    {
+      "class": "row",
+      "label": "Row"
+    },
+    {
+      "class": "heading-above",
+      "label": "Heading Above"
+    },
+    {
+      "class": "heading-above-staggered",
+      "label": "Heading Above Staggered"
+    }
+  ],
+  "memberVariantIds": [
+    "v_b60c4af644e3",
+    "v_01157c72bcaf",
+    "v_b60c4af644e3-1",
+    "v_1d166ccea5ee",
+    "v_b60c4af644e3-2",
+    "v_b60c4af644e3-3"
+  ],
+  "usage": {
+    "primaryVariantId": "v_b60c4af644e3",
+    "screenshots": [
+      "catalog/.blocks/v_b60c4af644e3/screenshots/block-0d46d74ad832.jpg",
+      "catalog/.blocks/v_01157c72bcaf/screenshots/block-2a9426fbcc71.jpg",
+      "catalog/.blocks/v_b60c4af644e3-1/screenshots/block-9cf1bf21d170.jpg",
+      "catalog/.blocks/v_1d166ccea5ee/screenshots/block-8e1237a9c59e.jpg",
+      "catalog/.blocks/v_b60c4af644e3-2/screenshots/block-1a942d5e6089.jpg",
+      "catalog/.blocks/v_b60c4af644e3-3/screenshots/block-b92d4a6a9879.jpg"
+    ]
+  },
+  "reuseGuidance": "Default places the intro beside the stats; `row` shows stats only in a row, `heading-above` stacks the intro above, `heading-above-staggered` also offsets alternate stats."
+}

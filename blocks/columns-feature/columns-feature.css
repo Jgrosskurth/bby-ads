@@ -1,0 +1,452 @@
+/* source: .solution-component (bestbuyads.com teaser with Lottie illustration) */
+.columns-feature {
+  padding: 80px 0;
+}
+
+.columns-feature .columns-feature-row {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.columns-feature .columns-feature-row + .columns-feature-row {
+  margin-top: 64px;
+}
+
+.columns-feature .columns-feature-media {
+  order: 0;
+}
+
+.columns-feature .columns-feature-text {
+  order: 1;
+}
+
+.columns-feature .columns-feature-media img,
+.columns-feature .columns-feature-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Lottie player container: source animation canvas is 566 x 500 */
+.columns-feature .columns-feature-lottie {
+  width: 260px;
+  max-width: 100%;
+  aspect-ratio: 566 / 500;
+}
+
+.columns-feature .columns-feature-lottie svg {
+  display: block;
+}
+
+.columns-feature .columns-feature-media:has(.columns-feature-lottie) {
+  position: relative;
+}
+
+/* pause/play control: centred on the media column, revealed on hover or keyboard focus */
+.columns-feature .columns-feature-lottie-toggle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--transition-cta);
+}
+
+.columns-feature .columns-feature-lottie-toggle:focus-visible {
+  opacity: 1;
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.columns-feature .columns-feature-media:hover .columns-feature-lottie-toggle {
+  opacity: 1;
+}
+
+.columns-feature .columns-feature-lottie-toggle svg {
+  fill: currentcolor;
+}
+
+.columns-feature .columns-feature-lottie-toggle .play,
+.columns-feature .columns-feature-lottie-toggle.is-paused .pause {
+  display: none;
+}
+
+.columns-feature .columns-feature-lottie-toggle.is-paused .play {
+  display: inline;
+}
+
+.columns-feature .columns-feature-text h2 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 46px;
+}
+
+.columns-feature .columns-feature-text p {
+  margin: 0;
+  padding-top: 18px;
+  font-size: var(--body-font-size-s);
+  line-height: 18.75px;
+}
+
+.columns-feature .columns-feature-text > :first-child {
+  padding-top: 0;
+}
+
+@media (width >= 900px) {
+  .columns-feature {
+    padding: 100px 20px;
+  }
+
+  .columns-feature .columns-feature-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* default: copy first, wider illustration second */
+  .columns-feature .columns-feature-text {
+    flex: 1;
+    order: 0;
+  }
+
+  .columns-feature .columns-feature-media {
+    flex: 2;
+    order: 1;
+  }
+
+  .columns-feature .columns-feature-lottie {
+    width: 62.84%;
+    margin-left: 16.14%;
+  }
+
+  .columns-feature .columns-feature-text p {
+    font-size: var(--body-font-size-m);
+    line-height: 22.5px;
+  }
+
+  .columns-feature.image-left-boxed .columns-feature-media {
+    order: 0;
+  }
+
+  .columns-feature.image-left-boxed .columns-feature-text {
+    order: 1;
+  }
+
+  /* source: col-lg-8 illustration then col-lg-4 copy */
+  .columns-feature .columns-feature-row:has(.columns-feature-lottie) {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .columns-feature .columns-feature-row:has(.columns-feature-lottie) .columns-feature-media {
+    order: 0;
+  }
+
+  .columns-feature .columns-feature-row:has(.columns-feature-lottie) .columns-feature-text {
+    order: 1;
+    padding: 0 20px 0 12px;
+  }
+}
+
+/* option image-left-boxed, source: .solution-component.visitAds-section ("Reporting and insights.") */
+.columns-feature.image-left-boxed .columns-feature-media img {
+  width: 92.24%;
+}
+
+.columns-feature.image-left-boxed .columns-feature-text p.button-wrapper {
+  display: flex;
+  margin: 0;
+  padding-top: 40px;
+}
+
+/* source .box-link a.primaryCTA carries an inline max-width that wraps the label */
+main .columns-feature.image-left-boxed a.button.primary:any-link {
+  max-width: 137.5px;
+}
+
+@media (width >= 900px) {
+  .columns-feature.image-left-boxed {
+    padding: 155px 20px;
+  }
+
+  /* source: col-lg-8 illustration then col-lg-4 copy */
+  .columns-feature.image-left-boxed .columns-feature-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .columns-feature.image-left-boxed .columns-feature-media img {
+    width: 76.82%;
+    margin-left: 9.2%;
+  }
+
+  .columns-feature.image-left-boxed .columns-feature-text {
+    padding: 0 56px 0 12px;
+  }
+}
+
+/* row look columns-feature-photo, source: .audience-hero-component.second-section
+   (advertisers role rows, capabilities "Home to 200M+ tech shoppers.") */
+.columns-feature:has(> .columns-feature-photo) {
+  padding: 40px 0;
+}
+
+.columns-feature .columns-feature-photo .columns-feature-media {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* source .audienceImageContainer: square panel, photo inset 50px from the top left */
+.columns-feature .columns-feature-photo .columns-feature-media picture {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  padding: 50px 0 0 50px;
+}
+
+/* source .lightImageContainer::after: chamfered brand-gradient panel behind the photo */
+.columns-feature .columns-feature-photo .columns-feature-media picture::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 0;
+  width: calc(100% - 50px);
+  height: calc(100% - 50px);
+  background-image: linear-gradient(135deg, rgb(122 31 198) 0.61%, rgb(0 71 197) 93.78%);
+  clip-path: polygon(65% 0, 100% 35%, 100% 100%, 0 100%, 0 0);
+}
+
+.columns-feature .columns-feature-photo .columns-feature-media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* source span.heading2 is inline: 32px text on the h2's 46px line box */
+.columns-feature .columns-feature-photo .columns-feature-text h2 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  line-height: 46px;
+}
+
+.columns-feature .columns-feature-photo .columns-feature-text p {
+  margin: 0 0 40px;
+  padding: 0;
+  font-size: var(--body-font-size-s);
+  line-height: normal;
+}
+
+.columns-feature .columns-feature-photo .columns-feature-text p.button-wrapper {
+  display: block;
+  margin: 0;
+}
+
+main .columns-feature .columns-feature-photo a.button.primary:any-link {
+  min-height: 0;
+  max-width: 173px;
+  font-size: var(--body-font-size-s);
+  line-height: normal;
+}
+
+/* row look columns-feature-listed, source: .adsDetailComponent (capabilities/ads ad-product rows) */
+.columns-feature:has(> .columns-feature-listed) {
+  padding: 40px 0;
+}
+
+.columns-feature .columns-feature-row.columns-feature-listed {
+  gap: 20px;
+}
+
+/* source .ads-img-container: 239px square on a 335px column */
+.columns-feature .columns-feature-listed .columns-feature-lottie {
+  width: 71.34%;
+  aspect-ratio: 1;
+}
+
+/* copy-first rows mirror the source .flex-row-reverse: animation on the right */
+.columns-feature .columns-feature-listed .columns-feature-text + .columns-feature-media .columns-feature-lottie {
+  margin-left: auto;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text {
+  padding-bottom: 62.5px;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text h2 {
+  margin: 0;
+  padding: 18px 0 30px;
+  font-size: 38px;
+  line-height: 38px;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text p,
+.columns-feature .columns-feature-listed .columns-feature-text ul {
+  margin: 0;
+  padding: 22.5px 0 0;
+  font-size: var(--body-font-size-s);
+  line-height: 22.496px;
+}
+
+/* source span.heading5 sub-heading */
+.columns-feature .columns-feature-listed .columns-feature-text h2 + p {
+  padding-top: 0;
+  font-size: 30px;
+  line-height: 33px;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text ul {
+  list-style: none;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text li {
+  position: relative;
+  margin-left: 25px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.columns-feature .columns-feature-listed .columns-feature-text li + li {
+  margin-top: 22.5px;
+}
+
+/* source li::before en dash */
+.columns-feature .columns-feature-listed .columns-feature-text li::before {
+  content: "–";
+  position: absolute;
+  top: 0;
+  left: -25px;
+  width: 16px;
+  height: 22.5px;
+  margin: -2px 10px 0 0;
+  color: var(--color-purple);
+  font-size: 32px;
+}
+
+@media (width >= 900px) {
+  .columns-feature:has(> .columns-feature-photo) {
+    padding: 100px 0;
+  }
+
+  /* source col-lg-5 copy, col-lg-7 photo */
+  .columns-feature .columns-feature-row.columns-feature-photo {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .columns-feature .columns-feature-photo .columns-feature-media picture {
+    max-width: 550px;
+  }
+
+  .columns-feature .columns-feature-photo .columns-feature-media picture::after {
+    top: 0;
+    left: 0;
+  }
+
+  .columns-feature .columns-feature-photo .columns-feature-text h2 {
+    padding-right: 26%;
+    font-size: var(--heading-font-size-xl);
+    line-height: 46px;
+  }
+
+  .columns-feature .columns-feature-photo .columns-feature-text p {
+    padding-right: 32%;
+    font-size: var(--body-font-size-m);
+    line-height: 22.496px;
+  }
+
+  .columns-feature .columns-feature-photo .columns-feature-text p.button-wrapper {
+    padding-right: 0;
+  }
+
+  main .columns-feature .columns-feature-photo a.button.primary:any-link {
+    min-height: 45px;
+    max-width: 179px;
+    font-size: 18px;
+    line-height: 22.496px;
+  }
+
+  .columns-feature:has(> .columns-feature-listed) {
+    padding: 75px 0;
+  }
+
+  /* source two col-lg-6 columns, 8px gutter, cell order as authored */
+  .columns-feature .columns-feature-row.columns-feature-listed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 0 8px;
+  }
+
+  .columns-feature .columns-feature-row.columns-feature-listed .columns-feature-media,
+  .columns-feature .columns-feature-row.columns-feature-listed .columns-feature-text {
+    order: 0;
+  }
+
+  /* source col-lg-8 mx-lg-auto */
+  .columns-feature .columns-feature-listed .columns-feature-lottie,
+  .columns-feature .columns-feature-listed .columns-feature-text + .columns-feature-media .columns-feature-lottie {
+    width: 66.667%;
+    margin: 0 auto;
+  }
+
+  /* source col-lg-9 mx-lg-auto > .sec_container (13.94px margin, 6px padding) */
+  .columns-feature .columns-feature-row.columns-feature-listed .columns-feature-text {
+    padding: 0 calc(12.5% + 13.95px) 62.5px calc(12.5% + 19.94px);
+  }
+
+  .columns-feature .columns-feature-listed .columns-feature-text h2 {
+    padding-top: 0;
+    font-size: var(--heading-font-size-xxl);
+    line-height: 86px;
+  }
+
+  .columns-feature .columns-feature-listed .columns-feature-text p,
+  .columns-feature .columns-feature-listed .columns-feature-text ul {
+    font-size: var(--body-font-size-m);
+  }
+
+  .columns-feature .columns-feature-listed .columns-feature-text h2 + p {
+    font-size: 30px;
+  }
+}
+
+/* a run of photo rows (advertisers roles, row class set in JS): source .heading1 display heading,
+   2-line CTA label */
+.columns-feature .columns-feature-role .columns-feature-text h2 {
+  padding-bottom: 12px;
+  line-height: 32px;
+}
+
+main .columns-feature .columns-feature-role a.button.primary:any-link {
+  max-width: 121px;
+}
+
+@media (width >= 900px) {
+  /* heading1 inside heading2: 86px, padded 26% inside the 26% heading padding */
+  .columns-feature .columns-feature-role .columns-feature-text h2 {
+    padding-right: 45.24%;
+    font-size: var(--heading-font-size-xxl);
+    line-height: 86px;
+  }
+
+  main .columns-feature .columns-feature-role a.button.primary:any-link {
+    max-width: 128px;
+  }
+}

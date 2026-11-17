@@ -1,0 +1,58 @@
+.announcement-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 56px;
+  text-align: center;
+}
+
+.announcement-bar[hidden] {
+  display: none;
+}
+
+.announcement-bar .announcement-bar-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.4em;
+}
+
+.announcement-bar .announcement-bar-content p {
+  margin: 0;
+}
+
+.announcement-bar .announcement-bar-close {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.announcement-bar .announcement-bar-close::before,
+.announcement-bar .announcement-bar-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  background: currentcolor;
+}
+
+.announcement-bar .announcement-bar-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.announcement-bar .announcement-bar-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}

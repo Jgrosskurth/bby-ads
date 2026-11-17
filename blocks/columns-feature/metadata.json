@@ -1,0 +1,36 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "icon + button + heading + text",
+    "purpose": "Heading and copy (optional CTA) beside a wider illustration"
+  },
+  "contentPattern": {
+    "structure": "one row per feature: a text cell (heading, copy, optional link) and a media cell (image, SVG or video); cell order is free"
+  },
+  "options": [
+    {
+      "class": "image-left-boxed",
+      "label": "Image Left Boxed"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0d7a9792165f",
+    "v_0d7a9792165f-1",
+    "v_4629780c83af"
+  ],
+  "usage": {
+    "primaryVariantId": "v_0d7a9792165f",
+    "screenshots": [
+      "catalog/.blocks/v_0d7a9792165f/screenshots/block-c08fb547ee1b.jpg",
+      "catalog/.blocks/v_0d7a9792165f-1/screenshots/block-47781451896a.jpg",
+      "catalog/.blocks/v_4629780c83af/screenshots/block-93fe79909b2b.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for feature/benefit rows with an illustration; add `image-left-boxed` to put the illustration first in a boxed panel."
+}

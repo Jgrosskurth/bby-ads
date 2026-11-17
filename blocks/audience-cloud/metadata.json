@@ -1,0 +1,27 @@
+{
+  "variantName": "audience-cloud",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + icon",
+    "purpose": "Photo beside an animated circular cloud of audience-segment words"
+  },
+  "contentPattern": {
+    "structure": "one cell with the photo; one cell with the audience terms as a list or comma-separated text (italic/bold terms are highlighted)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ba0f0b09d338"
+  ],
+  "usage": {
+    "primaryVariantId": "v_ba0f0b09d338",
+    "screenshots": [
+      "catalog/.blocks/v_ba0f0b09d338/screenshots/block-61f915ac6b5e.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for a decorative audience showcase; for a static photo-and-text layout use columns-feature."
+}

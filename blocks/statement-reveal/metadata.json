@@ -1,0 +1,27 @@
+{
+  "variantName": "statement-reveal",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "",
+    "purpose": "Large statement text whose words fill in as it scrolls into view"
+  },
+  "contentPattern": {
+    "structure": "one row, one cell: the statement paragraph(s)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_0b23cb240a0c"
+  ],
+  "usage": {
+    "primaryVariantId": "v_0b23cb240a0c",
+    "screenshots": [
+      "catalog/.blocks/v_0b23cb240a0c/screenshots/block-8893e1e7d887.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for a single emphatic statement between sections; respects reduced-motion preferences."
+}

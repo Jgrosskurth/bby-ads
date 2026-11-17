@@ -1,0 +1,114 @@
+/* source: section.insight-bottom-component-container (article footer share row) */
+.share-bar {
+  /* span the section gutters so the bar measures edge to edge like the source band;
+     flow-root keeps the children's vertical margins inside the block */
+  display: flow-root;
+  margin: 0 calc(-1 * var(--content-padding));
+  color: var(--color-dark);
+}
+
+.share-bar > * {
+  margin-inline: var(--content-padding);
+}
+
+/* full-width 2px rule over the article column */
+.share-bar::before {
+  content: '';
+  display: block;
+  margin: 40px var(--content-padding);
+  border-top: 2px solid var(--color-dark);
+}
+
+.share-bar > :last-child {
+  margin-bottom: 90px;
+}
+
+.share-bar .share-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  margin-top: 0;
+}
+
+.share-bar .share-bar-meta:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+.share-bar .share-bar-meta-item {
+  display: flex;
+  gap: 0.3em;
+}
+
+.share-bar .share-bar-meta-item dt::after {
+  content: ':';
+}
+
+.share-bar .share-bar-meta-item dd {
+  margin: 0;
+}
+
+.share-bar .share-bar-meta-item dd p {
+  display: inline;
+  margin: 0;
+}
+
+.share-bar .share-bar-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.share-bar .share-bar-label {
+  margin: 0 12px 0 0;
+  font-size: var(--body-font-size-m);
+  line-height: 22.5px;
+  color: var(--color-dark);
+}
+
+.share-bar .share-bar-links {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-bar .share-bar-links a {
+  display: block;
+  color: var(--color-purple);
+  font-size: 20px;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.share-bar .share-bar-links .icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.share-bar .share-bar-links .icon-email {
+  width: 24px;
+}
+
+.share-bar .share-bar-links .icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width >= 900px) {
+  /* article column: col-lg-8 centred, 900px at 1440 */
+  .share-bar::before,
+  .share-bar > * {
+    width: calc(200% / 3);
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .share-bar .share-bar-share {
+    justify-content: flex-end;
+  }
+}

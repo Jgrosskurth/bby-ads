@@ -1,0 +1,27 @@
+{
+  "variantName": "share-bar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Article meta (category, read time) with share links"
+  },
+  "contentPattern": {
+    "structure": "label/value rows (e.g. `Category | Audio`, `Read Time | 3 minutes`) and a row with share links (LinkedIn, email); an optional text cell is the share label"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_8081dab56701"
+  ],
+  "usage": {
+    "primaryVariantId": "v_8081dab56701",
+    "screenshots": [
+      "catalog/.blocks/v_8081dab56701/screenshots/block-d5daea676db8.jpg"
+    ]
+  },
+  "reuseGuidance": "Use once at the top or bottom of an article; share links are rewritten to share the current page."
+}

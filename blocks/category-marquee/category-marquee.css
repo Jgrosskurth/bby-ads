@@ -1,0 +1,82 @@
+/* full-bleed: the word lines span the viewport, as on the source */
+main > .section > .category-marquee-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* source block padding 80px (mobile) / 100px (desktop), less the section padding;
+   bottom adds the 20px the source's trailing line break leaves */
+.category-marquee {
+  overflow: hidden;
+  padding: 40px 0 60px;
+}
+
+.category-marquee .category-marquee-intro {
+  max-width: 65%;
+  margin: 0 16px 40px;
+}
+
+.category-marquee .category-marquee-intro h2 {
+  margin: 0 0 18px;
+  font-family: var(--heading-font-family);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 46px;
+}
+
+.category-marquee .category-marquee-intro p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 22.5px;
+}
+
+.category-marquee .category-marquee-lines {
+  overflow: hidden;
+}
+
+.category-marquee .category-marquee-line {
+  width: 120%;
+  margin: 0 0 0 -20%;
+  font-family: var(--heading-font-family);
+  font-size: 86px;
+  font-weight: 300;
+  line-height: 86px;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate3d(calc(var(--category-marquee-offset, 0) * -10%), 0, 0);
+  will-change: transform;
+}
+
+.category-marquee .category-marquee-line.is-reverse {
+  transform: translate3d(calc(var(--category-marquee-offset, 0) * 10%), 0, 0);
+}
+
+.category-marquee .category-marquee-term.is-highlighted {
+  color: var(--color-purple);
+}
+
+@media (width >= 900px) {
+  .category-marquee {
+    padding: 50px 0 70px;
+  }
+
+  .category-marquee .category-marquee-intro {
+    width: calc((100% - 72px) * 7 / 12);
+    max-width: none;
+    margin: 0 36px 60px;
+  }
+
+  .category-marquee .category-marquee-line {
+    font-size: 160px;
+    line-height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee .category-marquee-line,
+  .category-marquee .category-marquee-line.is-reverse {
+    transform: none;
+    will-change: auto;
+  }
+}

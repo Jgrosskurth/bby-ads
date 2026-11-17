@@ -1,0 +1,27 @@
+{
+  "variantName": "category-marquee",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text",
+    "purpose": "Intro copy above horizontally scrolling lines of large category words"
+  },
+  "contentPattern": {
+    "structure": "first row: heading and short paragraph; each further row: one marquee line of categories as a list or comma-separated text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_8e7ccf0ebed8"
+  ],
+  "usage": {
+    "primaryVariantId": "v_8e7ccf0ebed8",
+    "screenshots": [
+      "catalog/.blocks/v_8e7ccf0ebed8/screenshots/block-dead4f6a0be4.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for a decorative scrolling list of categories; not for navigation."
+}

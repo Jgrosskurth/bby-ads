@@ -1,0 +1,34 @@
+{
+  "variantName": "quote",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + text",
+    "purpose": "Pull quote with a quotation mark and attribution"
+  },
+  "contentPattern": {
+    "structure": "row 1: the quotation; row 2: attribution (name, title, company on separate lines)"
+  },
+  "options": [
+    {
+      "class": "boxed",
+      "label": "Boxed"
+    }
+  ],
+  "memberVariantIds": [
+    "v_a3b818bb619f",
+    "v_a526b16ebdc1"
+  ],
+  "usage": {
+    "primaryVariantId": "v_a3b818bb619f",
+    "screenshots": [
+      "catalog/.blocks/v_a3b818bb619f/screenshots/block-794ca3bd2b16.jpg",
+      "catalog/.blocks/v_a526b16ebdc1/screenshots/block-5df9c3689b1e.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for testimonials and executive quotes; add `boxed` to frame the quote in a panel."
+}

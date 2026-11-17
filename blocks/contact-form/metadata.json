@@ -1,0 +1,34 @@
+{
+  "variantName": "contact-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + video + button",
+    "purpose": "Lead-capture contact form, optionally with persuasive copy beside it"
+  },
+  "contentPattern": {
+    "structure": "one row per field: `label | type | options/required/optional/max N`; optional `action | endpoint URL` and `confirmation | message` rows; any other row is copy"
+  },
+  "options": [
+    {
+      "class": "copy-left",
+      "label": "Copy Left"
+    }
+  ],
+  "memberVariantIds": [
+    "v_30fb383a6307",
+    "v_aee5cf986f46"
+  ],
+  "usage": {
+    "primaryVariantId": "v_30fb383a6307",
+    "screenshots": [
+      "catalog/.blocks/v_30fb383a6307/screenshots/block-1a9e2e41229d.jpg",
+      "catalog/.blocks/v_aee5cf986f46/screenshots/block-9c29fd3bc40f.jpg"
+    ]
+  },
+  "reuseGuidance": "Use for contact/lead forms; add `copy-left` to show heading and copy beside the form."
+}

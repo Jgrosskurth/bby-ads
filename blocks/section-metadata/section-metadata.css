@@ -1,0 +1,4 @@
+/* Section Metadata is applied to its section and removed; never show it while it loads. */
+.section-metadata {
+  display: none;
+}

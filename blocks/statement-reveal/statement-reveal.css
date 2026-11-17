@@ -1,0 +1,82 @@
+/* source: pullquote / testimonial on bestbuyads.com (wegotnext, rmn) */
+.statement-reveal {
+  box-sizing: border-box;
+  max-width: 900px;
+
+  /* source keeps 100px above and below the quote; the section supplies --section-padding of it */
+  margin: calc(100px - var(--section-padding)) auto;
+  padding-left: 20px;
+  border-left: 2px solid var(--color-dark);
+  color: var(--color-dark);
+}
+
+/* purple opening-quote glyph (source: apostrophe.svg, 60x45 mobile / 80x60 desktop) */
+.statement-reveal::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 45px;
+  margin-bottom: 40px;
+  background-color: var(--color-purple);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 60'%3E%3Cpath d='M29 1H31V13C24 15 17 22 15 33C26 32 32 38 32 46C32 55 25 60 16.5 60C7 60 0 53 0 44C0 24 12 7 29 1Z'/%3E%3Cpath d='M76 1H78V13C71 15 64 22 62 33C73 32 79 38 79 46C79 55 72 60 63.5 60C54 60 47 53 47 44C47 24 59 7 76 1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.statement-reveal .statement-reveal-text {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.statement-reveal .statement-reveal-text > * {
+  margin: 0;
+  font: inherit;
+}
+
+.statement-reveal .statement-reveal-text > * + * {
+  margin-top: 0.5em;
+}
+
+.statement-reveal .statement-reveal-attribution {
+  margin-top: 40px;
+}
+
+.statement-reveal .statement-reveal-attribution > * {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 22.496px;
+  color: var(--color-dark);
+}
+
+/* unfilled words show in light grey until scrolled into place, then fill dark */
+.statement-reveal.is-animated .statement-reveal-word {
+  color: var(--color-grey);
+  transition: color 0.2s ease-out;
+}
+
+.statement-reveal.is-animated .statement-reveal-word.is-filled,
+.statement-reveal.is-revealed .statement-reveal-word {
+  color: var(--color-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement-reveal.is-animated .statement-reveal-word {
+    transition: none;
+  }
+}
+
+@media (width >= 900px) {
+  .statement-reveal {
+    padding-left: 40px;
+  }
+
+  .statement-reveal::before {
+    width: 80px;
+    height: 60px;
+  }
+
+  .statement-reveal .statement-reveal-attribution > * {
+    font-size: var(--body-font-size-m);
+  }
+}
