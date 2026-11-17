@@ -1,6 +1,7 @@
-import { createOptimizedPicture, loadScript } from '../../scripts/aem.js';
+import { createOptimizedPicture } from '../../scripts/aem.js';
+import { loadLottie, prefersReducedMotion } from '../../scripts/motion.js';
+import stackedPin from '../../scripts/scenes/stacked-pin.js';
 
-const LOTTIE_SRC = 'https://cdn.jsdelivr.net/npm/lottie-web@5/build/player/lottie_light.min.js';
 const JSON_URL = /^https?:\/\/\S+\.json(?:[?#]\S*)?$/i;
 
 function isMediaCell(cell) {
@@ -26,14 +27,57 @@ function lottieUrl(cell) {
 }
 
 /**
- * Plays the cell's Lottie animation (lottie-web from the CDN) once the block scrolls into view.
+ * Starts a looping animation while it is on screen and pauses it off screen,
+ * unless the visitor paused it with the toggle.
+ * @param {Element} container
+ * @param {object} anim lottie AnimationItem
+ * @returns {{userPaused: boolean, visible: boolean}} state shared with the toggle
+ */
+function playWhileVisible(container, anim) {
+  const state = { userPaused: false, visible: true };
+  if (!('IntersectionObserver' in window)) {
+    anim.play();
+    return state;
+  }
+  state.visible = false;
+  new IntersectionObserver(([entry]) => {
+    state.visible = entry.isIntersecting;
+    if (state.visible && !state.userPaused) anim.play();
+    else if (!state.visible) anim.pause();
+  }).observe(container);
+  return state;
+}
+
+/**
+ * Plays an animation once, the first time half of it is in view.
+ * @param {Element} container
+ * @param {object} anim lottie AnimationItem
+ */
+function playOnceInView(container, anim) {
+  if (!('IntersectionObserver' in window)) {
+    anim.play();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    anim.play();
+  }, { threshold: 0.5 });
+  observer.observe(container);
+}
+
+/**
+ * Plays the cell's Lottie animation (lottie-web, see scripts/motion.js) once the block is near.
+ * Source (.solutionLottie): data-lottie-loop="true" (the ad-product rows, `columns-feature-listed`)
+ * plays once when half visible, without a control; every other animation (attribute "false" or
+ * missing) loops with a pause/play toggle. Looping animations pause while off screen.
  * With reduced motion the last frame is shown. If the player or the animation fails to load,
  * the media cell is dropped so the copy stands alone.
  * @param {Element} block
  * @param {Array<{container: Element, url: string}>} animations
  */
 function loadAnimations(block, animations) {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = prefersReducedMotion();
   const fail = ({ container }) => {
     const cell = container.closest('.columns-feature-media');
     cell?.closest('.columns-feature-row')?.classList.add('columns-feature-no-media');
@@ -41,23 +85,20 @@ function loadAnimations(block, animations) {
   };
 
   const start = async () => {
+    let lottie;
     try {
-      await loadScript(LOTTIE_SRC);
+      lottie = await loadLottie();
     } catch (e) {
       animations.forEach(fail);
       return;
     }
-    if (!window.lottie) {
-      animations.forEach(fail);
-      return;
-    }
     animations.forEach((item) => {
-      const anim = window.lottie.loadAnimation({
+      const once = !!item.container.closest('.columns-feature-listed');
+      const anim = lottie.loadAnimation({
         container: item.container,
         renderer: 'svg',
-        // source: ad-product rows (.solutionLottie[data-lottie-loop="true"]) loop
-        loop: !!item.container.closest('.columns-feature-listed'),
-        autoplay: !reduceMotion,
+        loop: !once,
+        autoplay: false,
         path: item.url,
         rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
       });
@@ -71,6 +112,11 @@ function loadAnimations(block, animations) {
           anim.goToAndStop(anim.totalFrames - 1, true);
           return;
         }
+        if (once) {
+          playOnceInView(item.container, anim);
+          return;
+        }
+        const state = playWhileVisible(item.container, anim);
         // source: .lottie-toggle pause/play control over the animation
         const toggle = document.createElement('button');
         toggle.type = 'button';
@@ -78,17 +124,15 @@ function loadAnimations(block, animations) {
         toggle.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">'
           + '<path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play" d="M6 3l11 7-11 7z"/></svg>';
         const sync = () => {
-          const playing = !anim.isPaused;
-          toggle.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
-          toggle.classList.toggle('is-paused', !playing);
+          toggle.setAttribute('aria-label', state.userPaused ? 'Play animation' : 'Pause animation');
+          toggle.classList.toggle('is-paused', state.userPaused);
         };
         toggle.addEventListener('click', () => {
-          if (!anim.isPaused) anim.pause();
-          else if (anim.currentFrame >= anim.totalFrames - 1) anim.goToAndPlay(0, true);
-          else anim.play();
+          state.userPaused = !state.userPaused;
+          if (state.userPaused) anim.pause();
+          else if (state.visible) anim.play();
           sync();
         });
-        anim.addEventListener('complete', sync);
         sync();
         item.container.after(toggle);
       });
@@ -147,6 +191,44 @@ function isPhotoRun() {
 }
 
 /**
+ * The photo-row blocks that directly follow the page hero (advertisers roles, capabilities
+ * teaser), in order, decorated or not. The hero must be the only content of the first section;
+ * the run stops at the first other content.
+ * @returns {{hero: Element, blocks: Element[]}|null}
+ */
+function heroRun() {
+  const sections = [...document.querySelectorAll('main > .section')];
+  const first = sections[0];
+  if (!first || first.children.length !== 1 || !first.querySelector(':scope > div > .hero-page')) {
+    return null;
+  }
+  const isPhotoBlock = (wrapper) => {
+    const block = wrapper.querySelector(':scope > .columns-feature:not(.image-left-boxed)');
+    return !!block && wrapper.children.length === 1 && block.children.length > 0
+      && [...block.children].every(isPhotoRow);
+  };
+  const wrappers = sections.slice(1).flatMap((section) => [...section.children]);
+  const end = wrappers.findIndex((wrapper) => !isPhotoBlock(wrapper));
+  const blocks = wrappers.slice(0, end < 0 ? wrappers.length : end)
+    .map((wrapper) => wrapper.firstElementChild);
+  return blocks.length ? { hero: first, blocks } : null;
+}
+
+/**
+ * Source .sitePageContainer: the hero and the photo rows after it are stacked and pinned
+ * (scripts/scenes/stacked-pin.js). Built by the last of those blocks to decorate, so the
+ * section holding it is still hidden while the stack forms.
+ * @param {Element} block
+ */
+async function stackHeroRun(block) {
+  const run = heroRun();
+  if (!run || !run.blocks.includes(block)) return;
+  if (!run.blocks.every((b) => b.querySelector(':scope > .columns-feature-row'))) return;
+  if (run.hero.querySelector('.hero-page')?.dataset.blockStatus !== 'loaded') return;
+  await stackedPin(run.hero, run.blocks.map((b) => b.parentElement));
+}
+
+/**
  * Feature columns: heading + copy (+ optional CTA) beside an illustration.
  * Each row is one feature; cell order is free, the media cell is detected.
  * A cell holding only a `.json` URL is rendered as a Lottie animation.
@@ -158,7 +240,7 @@ function isPhotoRun() {
  * A paragraph holding only a plain link is rendered as the source primary CTA.
  * @param {Element} block
  */
-export default function decorate(block) {
+export default async function decorate(block) {
   const animations = [];
   const boxed = block.classList.contains('image-left-boxed');
   const photoRun = !boxed && isPhotoRun();
@@ -210,4 +292,5 @@ export default function decorate(block) {
   });
 
   if (animations.length) loadAnimations(block, animations);
+  await stackHeroRun(block);
 }

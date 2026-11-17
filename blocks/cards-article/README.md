@@ -15,6 +15,8 @@ Layout follows the content:
 - A card with an image and no heading is a logo card (45px-high contained logo, optional caption).
 - A card with a single link is fully clickable (image zoom + purple title on hover).
 
+Motion (source `.fadeUp`, skipped with reduced motion): 1-3 cards rise in with a 75ms stagger when 10% of the section is visible and reset when it leaves; a linked listing grid fades each card up once; an unlinked profile grid (speakers) fades each image up and replays.
+
 ## Supported variations
 
 | Variation | Option class |

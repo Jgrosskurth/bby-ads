@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { loadMotion, prefersReducedMotion } from '../../scripts/motion.js';
 
 /* rows of words rendered inside the circle (source shows 10 rows of 86px text) */
 const ROW_COUNT = 10;
@@ -6,10 +7,6 @@ const ROW_COUNT = 10;
 const ROW_STEP = 2;
 /* terms per row: enough to overflow the circle at every width */
 const TERMS_PER_ROW = 5;
-/* maximum horizontal drift of a row, in % of its width, across a full scroll pass */
-const MAX_DRIFT = 2;
-
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function optimizePictures(root) {
   root.querySelectorAll('picture > img').forEach((img) => {
@@ -66,32 +63,53 @@ function buildRows(terms) {
   return track;
 }
 
-/* scroll-linked drift: rows slide sideways (alternating directions) as the block scrolls by */
-function initDrift(block) {
-  let ticking = false;
-  let active = false;
-  const update = () => {
-    ticking = false;
-    const { top, height } = block.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const progress = Math.min(1, Math.max(0, (vh - top) / (vh + height)));
-    block.style.setProperty('--audience-cloud-drift', ((progress - 0.5) * 2 * MAX_DRIFT).toFixed(3));
-  };
-  const onScroll = () => {
-    if (!ticking && active && !reduceMotion.matches) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-  };
-  const observer = new IntersectionObserver((entries) => {
-    active = entries.some((e) => e.isIntersecting);
-    onScroll();
+/**
+ * Source scroll scene (bestbuyads.com Home .audienceComponent, GSAP ScrollTrigger). The source
+ * section spans the photo top to the circle bottom; the block reproduces that box as an offset
+ * inside itself so the photo margin above does not shift the timing.
+ * - photo: y 50% -> 0, scrub 5, default ease (power1.out; the source's `ease: 'linear'` sits in
+ *   the scrollTrigger vars and is ignored), from scene top at viewport bottom to scene 50% at
+ *   viewport top.
+ * - rows: even rows x 0 -> -7%, odd rows 0 -> +7% of their width, ease none, scrub 5, from scene
+ *   top at viewport bottom to scene 150% at viewport top.
+ * The source's on-leave tween of the circle mask fill animates transparent -> transparent (no
+ * visible change), so it is not reproduced.
+ * @param {Element} block
+ * @param {Element|null} media photo frame
+ * @param {Element|null} cloud word circle
+ */
+async function animate(block, media, cloud) {
+  const rows = cloud ? [...cloud.querySelectorAll('.audience-cloud-line')] : [];
+  const { gsap } = await loadMotion();
+  const first = media || cloud;
+  const last = cloud || media;
+  // scene box relative to the block (offsetTop ignores the transforms applied below)
+  const sceneTop = () => first.offsetTop;
+  const sceneHeight = () => last.offsetTop + last.offsetHeight - first.offsetTop;
+  const scene = (endFraction) => ({
+    trigger: block,
+    start: () => `top+=${sceneTop()} bottom`,
+    end: () => `top+=${sceneTop() + sceneHeight() * endFraction} top`,
+    scrub: 5,
+    invalidateOnRefresh: true,
+    // refresh after pinned scenes higher up the page so their spacing is counted
+    refreshPriority: -1,
   });
-  observer.observe(block);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches) block.style.removeProperty('--audience-cloud-drift');
-    else onScroll();
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    if (media) {
+      gsap.fromTo(media, { y: '50%' }, {
+        y: '0%',
+        ease: 'power1.out',
+        scrollTrigger: scene(0.5),
+      });
+    }
+    if (rows.length) {
+      const timeline = gsap.timeline({ scrollTrigger: scene(1.5) });
+      rows.forEach((row, i) => {
+        timeline.to(row, { x: i % 2 === 0 ? '-7%' : '7%', ease: 'none', duration: 1 }, 0);
+      });
+    }
   });
 }
 
@@ -113,9 +131,10 @@ export default function decorate(block) {
   });
 
   const children = [];
+  let cloud = null;
   if (media.firstChild) children.push(media);
   if (terms.length) {
-    const cloud = document.createElement('div');
+    cloud = document.createElement('div');
     cloud.className = 'audience-cloud-words';
     cloud.setAttribute('role', 'img');
     cloud.setAttribute('aria-label', terms.map((t) => t.text).join(', '));
@@ -125,5 +144,7 @@ export default function decorate(block) {
   block.replaceChildren(...children);
   if (!media.firstChild) block.classList.add('audience-cloud-no-image');
   optimizePictures(block);
-  if (terms.length) initDrift(block);
+  if (!prefersReducedMotion() && (cloud || media.firstChild)) {
+    animate(block, media.firstChild ? media : null, cloud);
+  }
 }

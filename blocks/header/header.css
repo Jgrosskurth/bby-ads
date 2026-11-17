@@ -1,7 +1,7 @@
 /* header: announcement banner + fixed bar + full-screen menu panel (mobile-first) */
 header {
   height: auto;
-  background-color: rgb(29 37 44);
+  background-color: transparent;
 }
 
 header .header {
@@ -79,10 +79,9 @@ header .header-banner-close:focus {
   color: var(--nav-white);
 }
 
-/* in-flow space under the fixed bar */
+/* in-flow space under the fixed bar; the page theme (body background) shows through */
 header .header-spacer {
   height: var(--nav-bar-height);
-  background-color: var(--nav-dark);
 }
 
 /* fixed bar */
@@ -96,7 +95,6 @@ header .nav-wrapper {
   height: var(--nav-bar-height);
   padding: 20px 0;
   background: linear-gradient(0deg, rgb(29 37 44 / 0%), rgb(29 37 44 / 90%));
-  transition: transform 0.5s ease-in-out;
 }
 
 header .nav-wrapper.is-light {
@@ -107,6 +105,7 @@ header .nav-wrapper.is-open {
   background: none;
 }
 
+/* hidden on scroll down: the source jumps the bar's top to -170px (no slide) */
 header .nav-wrapper.is-hidden {
   transform: translateY(calc(-100% - 100px));
 }
@@ -474,7 +473,6 @@ header .nav-secondary-social img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  header .nav-wrapper,
   header .nav-menu-panel,
   header .nav-wrapper.is-open .nav-menu-panel,
   header .nav-brand-full,

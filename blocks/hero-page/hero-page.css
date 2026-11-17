@@ -121,9 +121,87 @@
   padding-bottom: 40px;
 }
 
-/* stacked photo leaves no free area for the dot grid on small screens */
-.hero-page:not(.hero-page-no-media)::before {
-  display: none;
+/*
+ * Phones and tablets, with a photo (source .audience-hero-component below 1024px): the hero
+ * is at least a viewport tall and the copy and the photo split the free height (mb-auto
+ * columns). The photo sits right, 200px wide (350px from 641px) with the frame the same size,
+ * offset 30px (50px) up and left, chamfered top right. The dot grid fills the middle.
+ */
+@media (width < 900px) {
+  .hero-page:not(.hero-page-no-media) {
+    min-height: calc(100vh - var(--section-padding));
+  }
+
+  .hero-page:not(.hero-page-no-media) .hero-page-content,
+  .hero-page:not(.hero-page-no-media) .hero-page-media {
+    margin-bottom: auto;
+  }
+
+  .hero-page:not(.hero-page-no-media)::before {
+    top: 33%;
+    bottom: auto;
+    left: 18%;
+    width: 80%;
+    height: 45%;
+  }
+
+  .hero-page .hero-page-media picture {
+    --hero-page-frame-offset: 30px;
+
+    width: 200px;
+    margin: 70px 0 0 auto;
+  }
+
+  .hero-page .hero-page-media picture::before {
+    top: calc(-1 * var(--hero-page-frame-offset));
+    left: calc(-1 * var(--hero-page-frame-offset));
+    width: 100%;
+    clip-path: polygon(0 0, 65% 0, 100% 35%, 100% 100%, 0 100%);
+  }
+}
+
+/* source .quick-links: 14px below 1024px; stacked without the "|" separators on phones */
+@media (width < 900px) {
+  .hero-page .hero-page-links a {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}
+
+@media (width < 768px) {
+  .hero-page .hero-page-links {
+    display: block;
+    margin-top: 18px;
+    font-size: 0;
+  }
+
+  .hero-page .hero-page-links a {
+    display: block;
+    width: fit-content;
+  }
+}
+
+@media (width >= 641px) and (width < 900px) {
+  .hero-page .hero-page-media picture {
+    --hero-page-frame-offset: 50px;
+
+    width: 350px;
+    margin-top: 90px;
+  }
+}
+
+/* source (max-width: 640px): the copy column is 281px, the intro copy 13px */
+@media (width < 641px) {
+  .hero-page:not(.hero-page-no-media) .hero-page-text {
+    box-sizing: border-box;
+    max-width: 281px;
+  }
+
+  .hero-page:not(.hero-page-no-media) .hero-page-body p:not(.hero-page-links) {
+    padding-right: 14%;
+    font-size: 13px;
+    line-height: 1.406rem;
+  }
 }
 
 @media (width >= 900px) {
@@ -184,7 +262,230 @@
   }
 }
 
-/* heading emphasis is yellow on dark heroes (source: span.text-color-yellow), purple on light */
-.section.dark .hero-page :is(h1, h2) em {
+/* heading emphasis is yellow on dark heroes (source: span.text-color-yellow), purple on light;
+   follows the page theme (body.theme-dark, scripts/theme.js) */
+body.theme-dark .hero-page :is(h1, h2) :is(em, strong) {
   color: var(--color-yellow);
+}
+
+/*
+ * Pinned home hero (source: section.heroComponent, bestbuyads.com/Home.html).
+ * A full-viewport scene pinned for 2600px of scroll: the heading builds up line by line,
+ * then hands over to the subcopy while a Lottie scrubs behind it (hero-page.js).
+ * The block slides up under the fixed nav bar the way the source hero sits right under the
+ * announcement banner; the backdrop (.hero-page-scene) bleeds over the wrapper padding.
+ * The pinned element itself keeps zero horizontal margin/padding (ScrollTrigger sizes the
+ * pinned element from its box and would shrink it otherwise).
+ */
+.hero-page.hero-page-pinned {
+  --hero-page-nav-offset: 56px; /* header spacer height (header --nav-bar-height) */
+  --hero-page-dot-color: rgb(197 203 213 / 20%);
+  --hero-page-dot-step: 16.32px;
+
+  display: block;
+  height: calc(100vh + 60px);
+  margin-top: calc(-1 * var(--hero-page-nav-offset));
+}
+
+.hero-page.hero-page-pinned::before {
+  content: none;
+}
+
+.hero-page.hero-page-pinned .hero-page-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0 calc(-1 * var(--content-padding));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* dot grid (source: canvas.rippleCanvas, 2px dots #C5CBD5 at 20%, 26.3px / 16.32px grid) */
+.hero-page.hero-page-pinned .hero-page-scene::before {
+  content: "";
+  position: absolute;
+  inset: 30% 0 20px auto;
+  width: 75%;
+  box-sizing: border-box;
+  padding: calc(var(--hero-page-dot-step) / 2);
+  background-image: radial-gradient(circle, var(--hero-page-dot-color) 1.6px, transparent 2.1px);
+  background-clip: content-box;
+  background-origin: content-box;
+  background-size: var(--hero-page-dot-step) var(--hero-page-dot-step);
+}
+
+.hero-page.hero-page-pinned .hero-page-lottie {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+.hero-page.hero-page-pinned .hero-page-lottie svg {
+  display: block;
+}
+
+.hero-page.hero-page-pinned .hero-page-content {
+  z-index: 2;
+  display: block;
+  padding: 100px 0 0;
+}
+
+.hero-page.hero-page-pinned .hero-page-text {
+  display: block;
+  padding: 0;
+}
+
+.hero-page.hero-page-pinned .hero-page-text::before {
+  content: none;
+}
+
+.hero-page.hero-page-pinned .hero-page-title {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 250px;
+  margin: 0;
+  padding: 0 0 12px 42px;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.hero-page.hero-page-pinned .hero-page-line,
+.hero-page.hero-page-pinned .hero-page-vline,
+.hero-page.hero-page-pinned .hero-page-sub-line {
+  display: block;
+}
+
+/* 2px rules (source: .hero__heading em, .swiftUpText__line) */
+.hero-page.hero-page-pinned .hero-page-title-rule,
+.hero-page.hero-page-pinned .hero-page-sub-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background-color: currentcolor;
+}
+
+.hero-page.hero-page-pinned .hero-page-sub {
+  position: absolute;
+  z-index: 2;
+  bottom: 100px;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 244px;
+  padding-left: 22px;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  line-height: 26px;
+}
+
+.hero-page.hero-page-pinned .hero-page-sub > * {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* source wraps the subcopy 24px short of its box on phones */
+.hero-page.hero-page-pinned .hero-page-sub-text {
+  padding-right: 24px;
+}
+
+/* start state of the scene, before GSAP takes over (no flash of the later lines) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-page.hero-page-pinned:not(.hero-page-static) :is(.hero-page-line-2, .hero-page-line-3) .hero-page-vline,
+  .hero-page.hero-page-pinned:not(.hero-page-static) .hero-page-sub-line {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(50%);
+  }
+
+  .hero-page.hero-page-pinned:not(.hero-page-static) .hero-page-title-rule {
+    clip-path: inset(0 0 60% 0);
+  }
+
+  .hero-page.hero-page-pinned:not(.hero-page-static) .hero-page-sub-rule {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@media (width >= 600px) {
+  .hero-page.hero-page-pinned {
+    --hero-page-nav-offset: 78px;
+  }
+}
+
+@media (width >= 711px) {
+  .hero-page.hero-page-pinned {
+    height: 100vh;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-scene::before {
+    inset: auto 0 0 auto;
+    width: 80%;
+    height: 80vh;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-title {
+    max-width: none;
+    font-size: 86px;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-sub {
+    max-width: 468px;
+    padding-left: 42px;
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-sub-text {
+    padding-right: 0;
+  }
+}
+
+@media (width >= 768px) {
+  .hero-page.hero-page-pinned {
+    --hero-page-dot-step: 26.3px;
+  }
+}
+
+@media (width >= 768px) and (width <= 920px) {
+  .hero-page.hero-page-pinned .hero-page-lottie {
+    left: -80%;
+    width: 200%;
+    height: 100%;
+  }
+}
+
+/* subcopy moves to the right-hand 5/12 column (source: .col-lg-5 with 24px gutters) */
+@media (width >= 992px) {
+  .hero-page.hero-page-pinned .hero-page-sub {
+    left: calc((100% + 24px) * 7 / 12);
+  }
+}
+
+/* heading takes 72% of the left 7/12 column */
+@media (width >= 1024px) {
+  .hero-page.hero-page-pinned .hero-page-scene::before {
+    width: min(94%, 1224px);
+    height: 76vh;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-title {
+    width: calc(((100% + 24px) * 7 / 12 - 24px) * 0.72);
+  }
+}
+
+@media (height <= 430px) and (orientation: landscape) {
+  .hero-page.hero-page-pinned .hero-page-lottie {
+    left: -50%;
+    width: 200%;
+    height: 100%;
+  }
+
+  .hero-page.hero-page-pinned .hero-page-sub {
+    right: 150px;
+    bottom: 30px;
+    left: auto;
+  }
 }

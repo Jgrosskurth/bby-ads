@@ -1,6 +1,5 @@
 /* source: featured video fills the section content box (1360px at 1440, 335px at 375) */
 .video-poster {
-  color: var(--color-dark);
   max-width: 100%;
 }
 

@@ -4,7 +4,7 @@
      flow-root keeps the children's vertical margins inside the block */
   display: flow-root;
   margin: 0 calc(-1 * var(--content-padding));
-  color: var(--color-dark);
+  color: var(--text-color);
 }
 
 .share-bar > * {
@@ -16,7 +16,7 @@
   content: '';
   display: block;
   margin: 40px var(--content-padding);
-  border-top: 2px solid var(--color-dark);
+  border-top: 2px solid currentcolor;
 }
 
 .share-bar > :last-child {
@@ -63,7 +63,6 @@
   margin: 0 12px 0 0;
   font-size: var(--body-font-size-m);
   line-height: 22.5px;
-  color: var(--color-dark);
 }
 
 .share-bar .share-bar-links {
@@ -77,7 +76,7 @@
 
 .share-bar .share-bar-links a {
   display: block;
-  color: var(--color-purple);
+  color: inherit;
   font-size: 20px;
   line-height: 16px;
   text-decoration: none;
@@ -90,6 +89,8 @@
 }
 
 .share-bar .share-bar-links .icon-email {
+  --share-bar-icon: url('../../icons/email.svg');
+
   width: 24px;
 }
 
@@ -97,6 +98,20 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* the icons follow the page theme (source: #1d252c on the light article page) */
+.share-bar .share-bar-links :is(.icon-linkedin, .icon-email) {
+  background-color: currentcolor;
+  mask: var(--share-bar-icon) no-repeat center / contain;
+}
+
+.share-bar .share-bar-links .icon-linkedin {
+  --share-bar-icon: url('../../icons/linkedin.svg');
+}
+
+.share-bar .share-bar-links :is(.icon-linkedin, .icon-email) img {
+  opacity: 0;
 }
 
 @media (width >= 900px) {

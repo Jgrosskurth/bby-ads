@@ -28,6 +28,12 @@
   height: auto;
 }
 
+/* heading emphasis is yellow in dark sections while the page theme is dark (source:
+   .solution-component.dark span.text-color-yellow), purple otherwise */
+body.theme-dark .section.dark .columns-feature :is(h1, h2, h3, h4, h5, h6) :is(em, strong) {
+  color: var(--color-yellow);
+}
+
 /* Lottie player container: source animation canvas is 566 x 500 */
 .columns-feature .columns-feature-lottie {
   width: 260px;
@@ -201,7 +207,27 @@ main .columns-feature.image-left-boxed a.button.primary:any-link {
 /* row look columns-feature-photo, source: .audience-hero-component.second-section
    (advertisers role rows, capabilities "Home to 200M+ tech shoppers.") */
 .columns-feature:has(> .columns-feature-photo) {
+  position: relative;
   padding: 40px 0;
+}
+
+/* source canvas.rippleCanvas: 4px dots on a 26.33px pitch behind the row (canvas left 60px,
+   right 40px, 69px below the photo panel top; first dot centre 25.5px in) */
+.columns-feature:has(> .columns-feature-photo)::before {
+  content: "";
+  position: absolute;
+  top: 121px;
+  left: 72px;
+  right: 40px;
+  height: 345px;
+  background-image: radial-gradient(circle, rgb(197 203 213) 2px, transparent 2.5px);
+  background-size: 26.33px 26.33px;
+  pointer-events: none;
+}
+
+/* copy paints over the dots; no z-index, so a stacked hero photo stays above this panel */
+.columns-feature .columns-feature-photo .columns-feature-text {
+  position: relative;
 }
 
 .columns-feature .columns-feature-photo .columns-feature-media {
@@ -342,6 +368,13 @@ main .columns-feature .columns-feature-photo a.button.primary:any-link {
 @media (width >= 900px) {
   .columns-feature:has(> .columns-feature-photo) {
     padding: 100px 0;
+  }
+
+  /* canvas left 340px, 113px below the photo panel top, 558px tall */
+  .columns-feature:has(> .columns-feature-photo)::before {
+    top: 225px;
+    left: 352px;
+    height: 546px;
   }
 
   /* source col-lg-5 copy, col-lg-7 photo */

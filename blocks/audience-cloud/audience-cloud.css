@@ -5,6 +5,9 @@
  */
 
 .audience-cloud {
+  /* offset parent: the scroll scene is measured from the photo/circle offsets */
+  position: relative;
+
   /* the circle bleeds to the viewport edge on mobile, then is clipped there */
   margin-right: calc(-1 * var(--content-padding));
   overflow: hidden;
@@ -13,9 +16,11 @@
   align-items: flex-start;
 }
 
-/* photo sitting on an offset purple-gradient frame with a chamfered top-right corner */
+/* photo sitting on an offset purple-gradient frame with a chamfered top-right corner;
+   stacked above the circle while it parallaxes down onto it (source z-index 9) */
 .audience-cloud .audience-cloud-image {
   position: relative;
+  z-index: 1;
   flex-shrink: 0;
   width: 200px;
   margin: 184px 0 0 20px;
@@ -73,22 +78,10 @@
   line-height: 86px;
   color: var(--color-dark);
   white-space: nowrap;
-  transform: translate3d(calc(var(--audience-cloud-drift, 0) * -1%), 0, 0);
-}
-
-.audience-cloud .audience-cloud-line:nth-child(even) {
-  transform: translate3d(calc(var(--audience-cloud-drift, 0) * 1%), 0, 0);
 }
 
 .audience-cloud .audience-cloud-highlight {
   color: var(--color-purple);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .audience-cloud .audience-cloud-line,
-  .audience-cloud .audience-cloud-line:nth-child(even) {
-    transform: none;
-  }
 }
 
 @media (width >= 900px) {

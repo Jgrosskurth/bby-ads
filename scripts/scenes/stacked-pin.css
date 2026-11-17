@@ -1,0 +1,48 @@
+/*
+ * Stacked pin scene (scripts/scenes/stacked-pin.js), source: bestbuyads.com .sitePageContainer.
+ * The hero section stays in flow and sizes the stack (at least one viewport); every later slide
+ * covers it, its content centred so its photo lands where the hero photo is (desktop).
+ * Slides are nested sections, so the section wrapper layout is repeated here. Selectors skip
+ * `main >`: the pin wraps the stack in a pin spacer.
+ */
+.section.stacked-pin {
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.section.stacked-pin > .stacked-pin-slide {
+  padding: 0;
+}
+
+.section.stacked-pin > .stacked-pin-slide > div {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+/* initial state before the timeline runs: only the hero shows */
+.section.stacked-pin > .stacked-pin-slide + .stacked-pin-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  visibility: hidden;
+}
+
+/* stacked rows differ in copy length: top-align them so their photos line up
+   (source: photo panel 93px from the top) */
+@media (width < 900px) {
+  .section.stacked-pin > .stacked-pin-slide + .stacked-pin-slide {
+    justify-content: flex-start;
+    padding-top: 53px;
+  }
+}
+
+/* block decorations (dot grid) fade with their slide */
+.section.stacked-pin > .stacked-pin-slide .block::before {
+  opacity: var(--stacked-pin-deco, 1);
+}

@@ -44,12 +44,6 @@ main > .section > .category-marquee-wrapper {
   line-height: 86px;
   text-align: center;
   white-space: nowrap;
-  transform: translate3d(calc(var(--category-marquee-offset, 0) * -10%), 0, 0);
-  will-change: transform;
-}
-
-.category-marquee .category-marquee-line.is-reverse {
-  transform: translate3d(calc(var(--category-marquee-offset, 0) * 10%), 0, 0);
 }
 
 .category-marquee .category-marquee-term.is-highlighted {
@@ -70,13 +64,5 @@ main > .section > .category-marquee-wrapper {
   .category-marquee .category-marquee-line {
     font-size: 160px;
     line-height: 160px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .category-marquee .category-marquee-line,
-  .category-marquee .category-marquee-line.is-reverse {
-    transform: none;
-    will-change: auto;
   }
 }

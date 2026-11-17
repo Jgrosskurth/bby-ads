@@ -249,3 +249,51 @@ main .cards-article.no-images > ul {
 .cards-article:not(.no-images) .cards-article-card:not(.cards-article-card-linked, .cards-article-card-logo) .cards-article-card-body p {
   margin-bottom: 0;
 }
+
+/*
+ * fade-up on scroll (source .fadeUp: opacity 0, translateY(100px) until .show). The hidden state
+ * only exists once JS has set data-fade, which it skips for reduced motion.
+ */
+
+/* listing grid / speaker images: .fadeUp timing, .8s linear after .5s */
+.cards-article[data-fade='grid'] .cards-article-fade {
+  transition: opacity 0.8s linear 0.5s, transform 0.8s linear 0.5s;
+}
+
+/*
+ * row of cards: the source carousel card's own `transition: transform .5s ease-in-out` replaces
+ * the .fadeUp timing (opacity snaps), and slick-list clips the cards as they rise
+ */
+.cards-article[data-fade='row'] .cards-article-fade {
+  transition: transform 0.5s ease-in-out;
+}
+
+.cards-article[data-fade] .cards-article-fade {
+  opacity: 0;
+  transform: translate3d(0, 100px, 0);
+}
+
+.cards-article[data-fade] .cards-article-fade.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* desktop row: clip the rising cards (the mobile slider already clips as a scroll container) */
+.cards-article[data-fade='row'] {
+  overflow-y: clip;
+}
+
+/* mobile slider: no vertical scrolling inside it while the cards sit 100px low */
+@media (width < 900px) {
+  .cards-article[data-fade='row'] > ul {
+    overflow-y: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article[data-fade] .cards-article-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

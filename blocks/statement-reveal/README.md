@@ -1,6 +1,6 @@
 # statement-reveal
 
-Custom **custom** block. Purpose: Large statement text whose words fill in as it scrolls into view.
+Custom **custom** block. Purpose: Large pull quote whose rendered lines fill dark, left to right and line by line, as it scrolls into view (GSAP ScrollTrigger, scrub 5; solid dark text with reduced motion or without JS). The section gets the source's light-grey band.
 
 ## Authoring (Document Authoring)
 

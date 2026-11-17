@@ -1,4 +1,4 @@
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+import { loadMotion, prefersReducedMotion } from '../../scripts/motion.js';
 
 /**
  * Split a cell into marquee terms: list items, paragraphs, or comma-separated text.
@@ -22,10 +22,9 @@ function termsFrom(cell) {
  * One line of words, as on the source: plain words are text, highlighted words are spans.
  * Without authored emphasis, every second word is highlighted.
  */
-function buildLine(terms, index) {
+function buildLine(terms) {
   const line = document.createElement('p');
   line.className = 'category-marquee-line';
-  if (index % 2 === 1) line.classList.add('is-reverse');
   const anyHighlighted = terms.some((t) => t.highlighted);
   terms.forEach((t, i) => {
     if (i) line.append(' ');
@@ -43,34 +42,42 @@ function buildLine(terms, index) {
 }
 
 /**
- * Scroll-linked motion: lines slide in alternating directions as the block
- * passes through the viewport. Offset is 0 when the block top meets the viewport top.
+ * Source scroll scene (bestbuyads.com .audienceDetailComponent, GSAP ScrollTrigger on the whole
+ * section, same code on /capabilities/audiences and /tech-audiences): from section top at
+ * viewport bottom to section bottom at viewport top, even lines x 0 -> -14% and odd lines
+ * 0 -> +14% of their width (>= 768px, scrub 2), or +-20% (<= 767px, scrub 5), ease power2.inOut.
+ * The source also starts a 0.5s tween to +-40% when the section first enters, but it fires while
+ * the lines are still below the fold and the first scrub update snaps them back to the scroll
+ * value, so it never shows; it is not reproduced.
+ * @param {Element} block
+ * @param {Element[]} lines
  */
-function animate(block) {
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const { top } = block.getBoundingClientRect();
-    const offset = Math.max(-1.5, Math.min(1.5, top / window.innerHeight));
-    block.style.setProperty('--category-marquee-offset', offset.toFixed(4));
-  };
-  const onScroll = () => {
-    if (!frame) frame = requestAnimationFrame(update);
-  };
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !reduceMotion.matches) {
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      update();
-    } else {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    }
-  });
-  observer.observe(block);
-  reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches) block.style.removeProperty('--category-marquee-offset');
-    else update();
+async function animate(block, lines) {
+  const { gsap } = await loadMotion();
+  const trigger = block.closest('.section') || block;
+  gsap.matchMedia().add({
+    desktop: '(min-width: 768px)',
+    motion: '(prefers-reduced-motion: no-preference)',
+  }, ({ conditions }) => {
+    if (!conditions.motion) return;
+    const distance = conditions.desktop ? 14 : 20;
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: conditions.desktop ? 2 : 5,
+        // refresh after pinned scenes higher up the page so their spacing is counted
+        refreshPriority: -1,
+      },
+    });
+    lines.forEach((line, i) => {
+      timeline.to(line, {
+        x: `${i % 2 === 0 ? -distance : distance}%`,
+        ease: 'power2.inOut',
+        duration: 1,
+      }, 0);
+    });
   });
 }
 
@@ -102,9 +109,9 @@ export default function decorate(block) {
   if (lines.length) {
     const marquee = document.createElement('div');
     marquee.className = 'category-marquee-lines';
-    lines.forEach((terms, i) => marquee.append(buildLine(terms, i)));
+    lines.forEach((terms) => marquee.append(buildLine(terms)));
     children.push(marquee);
+    if (!prefersReducedMotion()) animate(block, [...marquee.children]);
   }
   block.replaceChildren(...children);
-  if (lines.length) animate(block);
 }

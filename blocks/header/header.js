@@ -47,42 +47,6 @@ function markExternal(a) {
 }
 
 /**
- * Parses an rgb()/rgba() string. Returns null for fully transparent colors.
- * @param {string} value computed color
- */
-function parseColor(value) {
-  const m = value && value.match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
-  if (a === 0) return null;
-  return { r, g, b };
-}
-
-function isLight({ r, g, b }) {
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.5;
-}
-
-/**
- * Finds the painted background color of the page content at a viewport point,
- * ignoring the header itself.
- * @param {number} y viewport y coordinate
- * @param {Element} header element to ignore
- */
-function backgroundAt(y, header) {
-  const x = Math.round(window.innerWidth / 2);
-  const clampedY = Math.min(Math.max(Math.round(y), 0), window.innerHeight - 1);
-  const hit = document.elementsFromPoint(x, clampedY).find((el) => !header.contains(el));
-  let node = hit;
-  while (node && node !== document.documentElement) {
-    const color = parseColor(getComputedStyle(node).backgroundColor);
-    if (color) return color;
-    node = node.parentElement;
-  }
-  return parseColor(getComputedStyle(document.body).backgroundColor)
-    || { r: 255, g: 255, b: 255 };
-}
-
-/**
  * Builds the dismissible announcement banner from a fragment section.
  * @param {Element} section fragment section
  */
@@ -277,7 +241,6 @@ export default async function decorate(block) {
   spacer.setAttribute('aria-hidden', 'true');
 
   block.append(...banners, spacer, navWrapper);
-  const headerEl = block.closest('header') || block;
 
   const isOpen = () => navWrapper.classList.contains('is-open');
 
@@ -314,8 +277,15 @@ export default async function decorate(block) {
     else setTimeout(() => brand.classList.add('is-collapsed'), 1500);
   }
 
-  // scroll behavior: follow the banner, hide on scroll down, show on scroll up,
-  // and switch between dark/light themes based on what is under the bar
+  // light bar on light pages: follows the page theme (scripts/theme.js), no pixel sampling
+  const applyTheme = (theme) => navWrapper.classList.toggle('is-light', theme === 'light');
+  applyTheme(document.body.classList.contains('theme-light') ? 'light' : 'dark');
+  document.addEventListener('bbyads:theme', (e) => applyTheme(e.detail?.theme));
+
+  // scroll behavior (source: window.onscroll in the site bundle): the bar follows the banner,
+  // jumps out of view on any downward scroll and back on any upward scroll (no slide).
+  // iPhone never hides it.
+  const neverHide = /iPhone/i.test(navigator.userAgent);
   let lastY = window.scrollY;
   let ticking = false;
   function update() {
@@ -325,20 +295,10 @@ export default async function decorate(block) {
     const open = isOpen();
     navWrapper.style.top = open ? '0px' : `${Math.max(0, bannerHeight - y)}px`;
 
-    const barHeight = navWrapper.offsetHeight;
-    if (!open) {
-      if (y > lastY && y > bannerHeight + barHeight) navWrapper.classList.add('is-hidden');
-      else if (y < lastY || y <= bannerHeight) navWrapper.classList.remove('is-hidden');
-    }
+    if (open || neverHide || y <= 0) navWrapper.classList.remove('is-hidden');
+    else if (y > lastY) navWrapper.classList.add('is-hidden');
+    else if (y < lastY) navWrapper.classList.remove('is-hidden');
     lastY = y;
-
-    // first content below the header paints the spacer; content under the bar sets the theme
-    const below = backgroundAt(headerEl.getBoundingClientRect().bottom + 1, headerEl);
-    spacer.style.backgroundColor = `rgb(${below.r}, ${below.g}, ${below.b})`;
-    const barRect = navWrapper.getBoundingClientRect();
-    const headerBottom = headerEl.getBoundingClientRect().bottom;
-    const sampleY = Math.max(barRect.top + barRect.height / 2, headerBottom + 1);
-    navWrapper.classList.toggle('is-light', isLight(backgroundAt(sampleY, headerEl)));
   }
   const requestUpdate = () => {
     if (!ticking) {
@@ -348,7 +308,5 @@ export default async function decorate(block) {
   };
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
-  window.addEventListener('load', requestUpdate);
-  // sections below decorate lazily; re-sample once they have painted
-  [0, 600, 2000, 4000].forEach((ms) => setTimeout(requestUpdate, ms));
+  update();
 }

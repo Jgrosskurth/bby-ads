@@ -1,4 +1,19 @@
 /* source: pullquote / testimonial on bestbuyads.com (wegotnext, rmn) */
+
+/*
+ * source .testimonial-wrapper paints its own #f0f0f0 band whatever the page theme, so the
+ * dark quote stays readable when the page around it is dark
+ */
+main .section.statement-reveal-container {
+  --text-color: var(--color-dark);
+  --border-color: var(--color-dark);
+  --link-color: var(--color-purple);
+  --link-hover-color: var(--color-purple);
+
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}
+
 .statement-reveal {
   box-sizing: border-box;
   max-width: 900px;
@@ -49,20 +64,26 @@
   color: var(--color-dark);
 }
 
-/* unfilled words show in light grey until scrolled into place, then fill dark */
-.statement-reveal.is-animated .statement-reveal-word {
-  color: var(--color-grey);
-  transition: color 0.2s ease-out;
+/*
+ * split lines (JS + motion only): grey text that a dark sweep fills left to right on scroll.
+ * Source line boxes are 38px for 32px type on mobile, 54px for 46px on desktop.
+ */
+.statement-reveal .statement-reveal-line {
+  display: block;
+  padding-bottom: 6px;
+  background: linear-gradient(270deg, var(--color-grey) 50%, var(--color-dark) 0) 100% 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
 }
 
-.statement-reveal.is-animated .statement-reveal-word.is-filled,
-.statement-reveal.is-revealed .statement-reveal-word {
-  color: var(--color-dark);
+.statement-reveal .statement-reveal-line * {
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .statement-reveal.is-animated .statement-reveal-word {
-    transition: none;
+  .statement-reveal .statement-reveal-line {
+    background: none;
+    color: var(--color-dark);
   }
 }
 
@@ -74,6 +95,10 @@
   .statement-reveal::before {
     width: 80px;
     height: 60px;
+  }
+
+  .statement-reveal .statement-reveal-line {
+    padding-bottom: 8px;
   }
 
   .statement-reveal .statement-reveal-attribution > * {

@@ -2,15 +2,15 @@
  * Contact form. Source: bestbuyads.com .contact-form (campaign pages).
  * Underline inputs with a "-" marker, floating labels, chevron select,
  * bordered textarea with a character counter, outlined Submit button.
- * Default colours are the source (light page) values; dark/gradient
- * sections switch them to white for legibility.
+ * Default colours are the source (light page) values; the dark page theme
+ * (body.theme-dark, scripts/theme.js) and gradient sections switch them to white.
  */
 .contact-form {
   --contact-form-line-color: currentcolor;
   --contact-form-label-color: rgb(85 85 90);
   --contact-form-marker-color: var(--color-purple);
   --contact-form-button-color: var(--color-purple);
-  --contact-form-button-border: rgb(230 230 231);
+  --contact-form-button-border: currentcolor;
   --contact-form-button-background: transparent;
   --contact-form-label-size: 16px;
   --contact-form-label-line-height: 20px;
@@ -20,8 +20,8 @@
   gap: 48px;
 }
 
-main .section.gradient .contact-form,
-main .section.dark .contact-form {
+body.theme-dark .contact-form,
+main .section.gradient .contact-form {
   --contact-form-label-color: currentcolor;
   --contact-form-marker-color: currentcolor;
   --contact-form-button-border: var(--color-white);

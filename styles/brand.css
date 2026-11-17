@@ -20,6 +20,7 @@
   --light-color: var(--color-light);
   --dark-color: var(--color-dark);
   --text-color: var(--color-dark);
+  --border-color: var(--color-dark);
   --link-color: var(--color-purple);
   --link-hover-color: var(--color-purple);
   --heading-emphasis-color: var(--color-purple);

@@ -49,7 +49,7 @@
   font-weight: inherit;
 }
 
-.stats .stats-count {
+.stats .stats-number {
   display: inline-block;
 }
 
@@ -94,6 +94,27 @@
     linear-gradient(#000 0 0) 75.21% 100% / 9.35% 70% no-repeat,
     linear-gradient(#000 0 0) 87.75% 100% / 9.35% 85% no-repeat,
     linear-gradient(#000 0 0) 100% 100% / 9.35% 100% no-repeat;
+}
+
+/* the source Lottie replaces the CSS bars once loaded (plays once when the stat is seen) */
+.stats .stats-chart {
+  display: none;
+  justify-self: end;
+  width: 180px;
+  margin-top: 102px;
+  aspect-ratio: 440 / 165;
+}
+
+.stats .stats-item.stats-chart-loaded::after {
+  content: none;
+}
+
+.stats .stats-item.stats-chart-loaded .stats-chart {
+  display: block;
+}
+
+.stats .stats-chart svg {
+  display: block;
 }
 
 /* heading-above: smaller figures, gradient bar under each stat */
@@ -262,7 +283,8 @@
     margin-top: 68px;
   }
 
-  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-item:where(:not(:has(.stats-media)))::after {
+  .stats:where(:not(.row, .heading-above, .heading-above-staggered)) .stats-list:where([data-count='1']) .stats-item:where(:not(:has(.stats-media)))::after,
+  .stats .stats-chart {
     grid-row: 2;
     grid-column: 2;
     width: 396px;
@@ -396,5 +418,291 @@
   .stats.heading-above-staggered .stats-item:not(:first-child) .stats-caption {
     align-self: end;
     max-width: 174px;
+  }
+}
+
+/*
+ * sequence: the source's pinned, scroll-scrubbed .statComponent (home, capabilities/audiences).
+ * Headline figures swap in place beside a rule and a Lottie graph, then the bottom group fades
+ * up with gradient bars. Positions from the source at 375 / 1440; the states below are the
+ * pre-scroll ones, so nothing flashes before GSAP takes over.
+ */
+.stats.stats-sequence {
+  --stats-lead-h: 374px;
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding-top: 40px;
+}
+
+/* source: 46px line boxes around the (smaller, mobile) heading text */
+.stats.stats-sequence .stats-intro h2 {
+  line-height: 46px;
+}
+
+.stats.stats-sequence .stats-intro p {
+  margin-top: 18px;
+}
+
+.stats.stats-sequence .stats-intro > h2:last-child {
+  margin-bottom: 18px;
+}
+
+.stats.stats-sequence .stats-ctas-side {
+  display: none;
+}
+
+.stats.stats-sequence .stats-stage {
+  position: relative;
+  min-height: var(--stats-lead-h);
+  margin-top: 40px;
+}
+
+.stats.stats-sequence .stats-rule {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 2px;
+  height: var(--stats-lead-h);
+  background-color: currentcolor;
+}
+
+.stats.stats-sequence .stats-lead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--stats-lead-h);
+  padding-left: 20px;
+}
+
+.stats.stats-sequence .stats-lead-value {
+  margin: 0;
+  font-size: 86px;
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stats.stats-sequence :is(.stats-lead-value, .stats-figure-value) :is(em, strong) {
+  color: var(--heading-emphasis-color);
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.stats.stats-sequence .stats-lead-caption {
+  position: absolute;
+  top: 150px;
+  left: 20px;
+  max-width: 130px;
+  font-size: var(--body-font-size-s);
+  line-height: 18px;
+}
+
+.stats.stats-sequence :is(.stats-lead-caption, .stats-figure-caption) p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* later headline figures wait below their slot */
+.stats.stats-sequence .stats-lead ~ .stats-lead :is(.stats-lead-value, .stats-lead-caption) {
+  transform: translateY(100%);
+  clip-path: inset(0 0 100% 0);
+}
+
+.stats.stats-sequence .stats-graph {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - var(--stats-lead-h));
+  width: 180px;
+  aspect-ratio: var(--stats-graph-ratio, 1);
+}
+
+.stats.stats-sequence .stats-graph svg {
+  display: block;
+}
+
+.stats.stats-sequence .stats-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.stats.stats-sequence .stats-figure {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  border-left: 2px solid currentcolor;
+  opacity: 0;
+  transform: translateY(100px);
+}
+
+.stats.stats-sequence .stats-figure-value {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stats.stats-sequence .stats-figure-caption {
+  max-width: 146px;
+  margin-top: 53px;
+  font-size: var(--body-font-size-s);
+  line-height: 18px;
+}
+
+.stats.stats-sequence .stats-figure-bar {
+  height: 26px;
+  margin-top: 20px;
+  margin-left: -20px;
+  background: var(--gradient-brand);
+  clip-path: inset(100% 0 0 0);
+}
+
+/* CTAs: the first sits under the headline figures, the last after the bottom group */
+.stats.stats-sequence .stats-ctas-stage {
+  display: contents;
+}
+
+.stats.stats-sequence .stats-ctas p {
+  margin: 0;
+}
+
+.stats.stats-sequence .stats-ctas-stage p:last-child {
+  margin-top: 40px;
+}
+
+.stats.stats-sequence .stats-ctas-stage p:first-child:not(:last-child) {
+  position: absolute;
+  top: calc(var(--stats-lead-h) + 43px);
+  left: 0;
+  margin: 0;
+}
+
+.stats.stats-sequence .stats-ctas a {
+  clip-path: inset(0 100% 0 0);
+}
+
+.stats.stats-sequence .stats-ctas-stage a.button {
+  max-width: 122px;
+  font-size: var(--body-font-size-s);
+}
+
+@media (width >= 900px) {
+  .stats.stats-sequence {
+    --stats-lead-h: 432px;
+
+    min-height: max(682px, calc(100vh - 2 * var(--section-padding)));
+  }
+
+  .stats.stats-sequence .stats-intro {
+    position: relative;
+    max-width: calc(100% / 3);
+  }
+
+  .stats.stats-sequence.heading-above-staggered .stats-intro {
+    max-width: 50%;
+  }
+
+  .stats.stats-sequence .stats-ctas-side {
+    position: absolute;
+    top: calc(100% + 40px);
+    left: 0;
+    display: block;
+  }
+
+  .stats.stats-sequence .stats-ctas-side p {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .stats.stats-sequence .stats-ctas-side a.button {
+    width: max-content;
+    max-width: 178px;
+  }
+
+  .stats.stats-sequence .stats-ctas-stage {
+    display: none;
+  }
+
+  .stats.stats-sequence .stats-stage {
+    position: absolute;
+    top: 250px;
+    right: 0;
+    left: 0;
+    height: var(--stats-lead-h);
+    margin: 0;
+  }
+
+  .stats.stats-sequence .stats-rule {
+    left: 50%;
+  }
+
+  .stats.stats-sequence .stats-lead {
+    left: 50%;
+    width: 50%;
+    padding-left: 40px;
+  }
+
+  .stats.stats-sequence .stats-lead-value {
+    font-size: clamp(112px, 19.26vw - 61.3px, 216px);
+  }
+
+  .stats.stats-sequence .stats-lead-caption {
+    top: auto;
+    bottom: 0;
+    left: 40px;
+    max-width: 149px;
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+  }
+
+  .stats.stats-sequence .stats-graph-morph {
+    width: 200px;
+  }
+
+  .stats.stats-sequence .stats-graph-bars {
+    width: 396px;
+    max-width: calc(50% - 40px - 149px - 24px);
+  }
+
+  /* bottom group: 76.5% of the container, right-aligned, figures in a row */
+  .stats.stats-sequence .stats-group {
+    position: absolute;
+    top: 173px;
+    right: 0;
+    left: 23.47%;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    height: 260px;
+    gap: 0;
+  }
+
+  .stats.stats-sequence .stats-figure {
+    padding-left: 40px;
+  }
+
+  .stats.stats-sequence .stats-figure-value {
+    font-size: clamp(48px, 6.4vw - 6px, 86px);
+  }
+
+  .stats.stats-sequence .stats-figure-caption {
+    max-width: 174px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+  }
+
+  .stats.stats-sequence .stats-figure-bar {
+    margin-top: 0;
+    margin-left: -40px;
   }
 }

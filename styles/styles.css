@@ -30,6 +30,46 @@ body.appear {
   display: block;
 }
 
+/*
+ * Page theme (scripts/theme.js). Source: the whole page repaints #1D252C / #F0F0F0 as
+ * dark / light sections scroll into view (GSAP tween, .2s power2.out).
+ */
+body.theme-dark {
+  --background-color: var(--color-dark);
+  --text-color: var(--color-white);
+  --border-color: var(--color-white);
+  --link-color: var(--color-yellow);
+  --link-hover-color: var(--color-yellow);
+  --heading-emphasis-color: var(--color-purple);
+}
+
+body.theme-light {
+  --background-color: var(--color-light);
+  --text-color: var(--color-dark);
+  --border-color: var(--color-dark);
+  --link-color: var(--color-purple);
+  --link-hover-color: var(--color-purple);
+  --heading-emphasis-color: var(--color-purple);
+}
+
+body,
+main {
+  transition: background-color 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  background-color: var(--background-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  main {
+    transition: none;
+  }
+}
+
 header {
   height: var(--nav-height);
 }
@@ -371,24 +411,24 @@ main > .section:first-of-type {
   padding-top: 0;
 }
 
-/* section metadata: style = light | dark | gradient */
-main .section.light,
-main .section.highlight {
-  --link-color: var(--color-purple);
-  --link-hover-color: var(--color-purple);
-  --heading-emphasis-color: var(--color-purple);
-
-  background-color: var(--color-light);
-  color: var(--color-dark);
+/* source: the section after the pinned home hero starts where the pin ends (no band gap) */
+main > .section:has(.hero-page-pinned) {
+  padding-bottom: 0;
 }
 
-main .section.dark {
-  --link-color: var(--color-yellow);
-  --link-hover-color: var(--color-yellow);
-  --heading-emphasis-color: var(--color-purple);
+main > .section:has(.hero-page-pinned) + .section {
+  padding-top: 0;
+}
 
-  background-color: var(--color-dark);
-  color: var(--color-white);
+/*
+ * section metadata: style = light | dark | gradient
+ * light / dark sections are theme triggers: transparent, coloured by the body theme.
+ */
+main .section.light,
+main .section.highlight,
+main .section.dark {
+  background-color: transparent;
+  color: var(--text-color);
 }
 
 /* source: purple-to-blue brand gradient (contact form band, "Reporting and insights" teaser) */
@@ -396,6 +436,7 @@ main .section.gradient {
   --link-color: var(--color-yellow);
   --link-hover-color: var(--color-yellow);
   --heading-emphasis-color: var(--color-yellow);
+  --border-color: var(--color-white);
 
   background: var(--gradient-brand);
   color: var(--color-white);
